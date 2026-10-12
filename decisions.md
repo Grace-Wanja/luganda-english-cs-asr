@@ -1,0 +1,35 @@
+# Decisions (latest source of truth)
+
+Last updated: 2026-10-12
+
+## Scope
+- Final-year project: code-switched Luganda-English speech recognition. Nothing else.
+- Out of scope: financial scoring, Tunda, other Ugandan languages. (Lecturers said the first proposal held about three projects; the second and third are parked.)
+
+## Problem
+No annotated Luganda-English code-switched speech exists to train or measure recognisers. Pretrained models are untested on it, and we don't know where they fail.
+
+## Core plan (Pipeline A: needs nobody's permission)
+1. Record about 2-3 h of consented speech, 15-20 speakers, balanced by gender.
+2. Annotate with written rules for loanwords versus true switches.
+3. Evaluate pretrained models (XLS-R 300M fine-tuned on Common Voice Luganda; MMS-1B-all) with stratified WER: Luganda / English / mixed utterances, later switch points and mixed words.
+4. Error analysis.
+5. Optional stretch: few-shot fine-tune on 30-60 min.
+
+## Upgrades (only if access is granted)
+- B: Makerere Radio Speech Corpus (20 h transcribed + guideline) for rules, a natural-switching pilot and a Luganda control set.
+- C: B plus Makerere fine-tuned checkpoint, Yogera app, and Sunbird ASR model.
+- If denied or no reply after about two weeks: carry on with A.
+
+## Open items
+- [ ] Submission date and weekly hours (needed for dated milestones)
+- [ ] Lecturer to introduce us to the Makerere AI Lab contact; then send the access email
+- [ ] Confirm MMS-1B-all covers Luganda (model card)
+- [ ] Confirm licences: Common Voice, SALT, Dataverse text
+- [ ] Ask Makerere: may we add tags to a private copy of the CC BY-NC-ND corpus?
+- [ ] UCU ethics route and consent form
+- [ ] Annotation rules v0 (loanwords, spelling)
+- [ ] Rewrite Research Intro draft 3 without the finance framing; add the Makerere single-language-guideline point to the SLR
+
+## Rules of the repo
+- Never commit audio, data, model files, consent forms or speaker details (see .gitignore).

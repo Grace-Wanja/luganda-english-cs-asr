@@ -1,0 +1,35 @@
+import pandas as pd
+from cs_asr.evaluate import normalize, stratified_wer
+
+
+def test_normalize():
+    assert normalize("Ndi mu Office, nga nkola report!") == "ndi mu office nga nkola report"
+
+
+def test_wer_matches_hand_calculation():
+    # reference has 6 words, hypothesis gets 2 wrong -> 2/6
+    df = pd.DataFrame({
+        "reference": ["ndi mu office nga nkola report"],
+        "hypothesis": ["ndi mu offices nga nkola rapoti"],
+        "utt_type": ["mixed"],
+    })
+    out = stratified_wer(df).set_index("group")
+    assert abs(out.loc["mixed", "wer"] - 2 / 6) < 1e-9
+    assert abs(out.loc["all", "wer"] - 2 / 6) < 1e-9
+
+
+def test_groups_are_scored_separately():
+    df = pd.DataFrame({
+        "reference": ["a b c d", "x y"],
+        "hypothesis": ["a b c d", "x z"],
+        "utt_type": ["luganda", "english"],
+    })
+    out = stratified_wer(df).set_index("group")
+    assert out.loc["luganda", "wer"] == 0
+    assert out.loc["english", "wer"] == 0.5
+
+
+def test_empty_reference_is_dropped_not_crashed():
+    df = pd.DataFrame({"reference": ["", "a b"], "hypothesis": ["x", "a b"],
+                       "utt_type": ["luganda", "luganda"]})
+    assert stratified_wer(df).set_index("group").loc["all", "n_utts"] == 1
