@@ -1,0 +1,11 @@
+# Unpinned on purpose. After the first successful Colab run, pin with `pip freeze`.
+jiwer
+pandas
+pytest
+transformers
+datasets
+accelerate
+torch
+torchaudio
+librosa
+soundfile

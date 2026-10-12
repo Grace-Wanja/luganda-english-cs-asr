@@ -218,3 +218,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project: never commit data, audio, or model files ---
+data/*
+!data/README.md
+models/
+checkpoints/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.opus
+*.TextGrid
+*.eaf
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+.env
+# consent forms and speaker sheets hold personal details
+consent/
+speaker_info*
