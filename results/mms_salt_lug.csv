@@ -1,0 +1,100 @@
+id,speaker_id,reference,hypothesis,utt_type
+46,53,Ekikoola kya kasooli kya kyenvu wabula langi yaakyo etera okuba eya kitaka wansi.,ekikola ky'akasooli kyakyenvu wabula langi yakyo etera okuba eya kitaka wansi,luganda
+70,53,Ebikoola bya kasooli biriiriddwa ebisaanyi.,ebikoola by'akasooli biririddwa ebisaanyi,luganda
+155,5,Emikolo kitundu ku bulamu.,emikolo kitundu ku bulamu,luganda
+155,211,Emikolo kitundu ku bulamu.,emikolo kitundu ku bulamu,luganda
+157,5,Ekivvulu kya bakazanyiikirizi kyabadde kitya?,ekivulu kyabakazanyirizi kyabadde kitya,luganda
+157,211,Ekivvulu kya bakazanyiikirizi kyabadde kitya?,ekivulo ky'abakazanyerezi kyabadde kitya,luganda
+296,5,Kolera bulwadde obuleetebwa bukyafu.,kolera bulwadde obuleetebwa obukyafu,luganda
+296,211,Kolera bulwadde obuleetebwa bukyafu.,kolera bulwadde obuleetebwa obukyafu,luganda
+320,63,Embuto ez'amangu zireetedde omuwendo gw'abaana abawala abawanduka mu ssomero okweyongera.,embuto ezamangu zireetedde omuwendo gw'abaana abawala abawanduuka mu ssomero okweyongera,luganda
+398,63,Okusaba kw'okweyimirirwa ku kakalu kujja kuwulirwa kkooti ku lwokutaano.,okusaba kw'okweyimirirwa ku kakalu kujja kuwulirwa kkooti ku lwokutaano,luganda
+439,5,Abantu bangi  tebaddizibwa ssente ze bakozesa mu kulabikako mu kkooti.,abantu bangi tebaddizibwa ssente zebakozesa mu kulabikako mu kkooti,luganda
+561,5,Buli omu yali mweraliikirivu ku ngeri y'okubalirira.,buli omu yali mweraliikirivu ku ngeri y'okubalirira,luganda
+618,96,Amakolero agalina abakozi abasukka mu kkumi galowooza kusalako bakozi.,amakolero agalina abakozi abasukka mu kumi galowooza kusalako bakozi,luganda
+645,96,Kimenya mateeka omukozi okukola nga taweebwa luwummula.,kimenya mateeka omukozi okukola nga taweebwa luwummola,luganda
+760,96,Abalimi balina okuwewulwa kw'ebyo bye basaasaanyizaako okusobola okwongeza ku magoba gaabwe.,abalimi balina okuwewulwa kw'ebyo bye basaasanyizaako okusobola okwongeza ku magoba gaabwe,luganda
+792,96,Ebisolo bikosebwa nnyo endwadde.,ebisolo bikosebwa nnyo endwadde,luganda
+808,232,Ebyobulimi birina okutumbulwa.,ebyobulimi birina okutumbulwa,luganda
+846,232,Bulijjo tulina okuyigira mu nsobi zaffe ezaayita.,bulijjo tulina okuyigira mu nsobi zaffe ezayita,luganda
+915,232,Kkampuni z'amafuta zeetaaga okulaba engeri ennungi ez'okukwatamu kasasiro.,kampuni zamafuta zeetaaga okulaba engeri enungi ez'okukwata mu kasasiro,luganda
+965,232,"Buli luvannyuma lw'okulonda, ebivudde mu nkulonda kw'abeesimbyewo birangirirwa.",buli luvanyuma lw'okulonda ebivudde mu kulonda kw'abeesimbyewo bilangirirwa,luganda
+993,232,Bano be beesimbyewo okuva mu bintundu by'eggwanga eby'enjawulo.,bano be beesimbyewo okuva mu bitundu by'eggwanga eby'enjawulo,luganda
+1058,7,Abayizi abali mu bibiina eby'akamalirizo bafunye okulambikibwa mu bigezo byabwe eby'akamalirizo.,abayizi abali mu bibiina ebyakamalirizo bafunye okulambikibwa mu bigezo byabwe ebyakamalirizo,luganda
+1071,7,Ttiimu yayolesezza obukodyo bw'omupiira obulungi mu mpaka.,ttiimu yayolesezza obukodyo bw'omupiira obulungi mu mpaka,luganda
+1092,65,Ekirwadde bunnansi kyanditulemye okutangira naye twasobola okukirwanysa.,ekirwadde bunansi kyandi tulemye okutangira naye twasobola okukirwanyisa,luganda
+1166,7,Balina okukkiriza abaana okwasanguza ebirowoozo byabwe.,balina okukkiriza abaana okwasanguza ebirowoozo byabwe,luganda
+1322,183,Okuwulira emisango gy'obuliisamaanyi mu kkooti kutwala bbanga ki?,okuwulira emisango gy'obuliisa maanyi mu kkooti kutwala bbanga ki,luganda
+1342,183,Okunyweza ebyokwerinda mu kyalo kya mugaso nnyo.,okunyweza ebyokwerinda mu kyalo kya mugaso nnyo,luganda
+1449,179,Olukalala okuwandiikibwa abalimi luyamba abakungu okumanya bantu ki abeenyigira mu bulimi.,olukala l'okuwandiikibwa abalimi luyamba abakungu okumanya abantu ki abenyigira mu bulimi,luganda
+1468,179,Omuzannyi azannyira ku mabbali g'ekisaawe asobola okukola ensobi ez'enjawulo mu muzannyo n'atanenyezebwa.,omuzanyo azanyira ku mabbali g'ekisaawe asobola okukola ensobi ez'enjawulo mu muzanyo natanenyezebwa,luganda
+1514,179,Ensasula embi ereetera emisango.,ensasula embi ereetera emisango,luganda
+1519,179,Mubunabyalo kwe kudduka emisinde emiwanvu.,mu bunabyalo kwe kudduka emisinde emiwanvu,luganda
+1727,124,Weewale okwetaba n'abantu abalwadde okwewala okusaasaana kw'endwadde ezimu.,weewala okwetaba n'abantu abalwadde okwewala okusaasaana kw'endwadde ezimu,luganda
+1755,124,Ekitebe kya America mu Uganda kisiimiddwa olw'obuyambi bwakyo eri ebyobulamu bwa Uganda.,ekitebe kya amerika mu uganda kisiimiddwa olw'obuyambi bwakyo era ebyobulamu bwa uganda,luganda
+1802,124,Waliwo ensonga ezimu ezeekuusa ku nkola y'amateeka gaffe.,waliwo ensonga ezimu ezekuusa ku nkola y'amateeka gaffe,luganda
+1822,8,Ebibuga ebiggya biri mu kutondebwawo mu ggwanga okusobola okutumbula obuweereza.,ebibuga ebijja biri mu kutondebwawo mu ggwanga okusobola okutumbula obuweereza,luganda
+1835,8,Abantu tebajja kukkirizibwa kufuna kitundu ku ssente ze batereka okutuusa nga bawummudde ku mirimu.,abantu tebajja kukkirizibwa okufuna kitundu ku ssente ze batereka okutuusa nga bawummudde ku mirimu,luganda
+1886,8,Poliisi etunula mu alipoota z'okuwamba bantu okwetooloola Kampala,poliisi etunula mu alipoota z'okuwamba abantu okwetooloola kampala,luganda
+1926,8,Abantu tebamanyi kye baagala.,abantu tebamanyi kye baagala,luganda
+2008,143,Bakansala ba disitulikiti basasulwa bubi ekikosa empeereza,bakansala ba disitulikiti basasulwa bubi ekikosa empeereza,luganda
+2050,143,Abasawo beetaaga basule mu nnyumba z'abakozi okusobola okukola amangu ku balwadde.,abasawo beetaaga basule mu nyumba zabakozi okusobola okukola amangu ku balwadde,luganda
+2091,63,Emisolo egikungaanyizibwa kuno girina okulondoolwa okulwanisa okukozesa obubbi bw'ensimbi,emisolo egikunganyizibwa kuno girina okulondoolwa okulwanyisa okukozesa obubbi bw'ensimbi,luganda
+2104,143,Katonda wa maanyi.,katonda wamaanyi,luganda
+2162,143,Okweyongera okw'abanoonyiboobubudamu kwandiviirako okusaasaana kw'obulwadde.,okweyongera okw'abanoonyib'obubudamu kwaviiriddeko okusaasaana kw'obulwadde,luganda
+2256,235,Beetaaga okuuulira abantu ku miganyulo gye bajja okufuna.,beetaaga okubuulira abantu ku miganyiro gye bajja okufuna,luganda
+2346,235,Okubula eby'okugula n'okutunda kitataaganya entambula y'obusuubuzi.,okubula ebyokugula n'okutunda kitataaganya entambula y'obusuubuzi,luganda
+2394,235,Okulonda kuteera kuggwera mu buvuyo.,okulonda kutera kuggwera mu bovu yo,luganda
+2536,237,Abafumbo balina okugonjoola obutakwatagana bwabwe.,abafumbo balina okugonjoola obutakwatagana bwabwe,luganda
+2550,237,Yasaddako embuzi ye mu ba jjaja.,yasaddaaka embuzi ye mu bajjajja,luganda
+2601,63,Ebirowoozo ebizimba bireeta enkulaakulana mu by'enfuna.,ebirowoozo ebizimba bileeta enkulaakulana mu byenfuna,luganda
+2613,65,Ettaka lirina okuwandiisibwa mu mateeka mu mannya ga nannyini lyo omutuufu.,ettaka lirina okuwandiisibwa mu mateeka mumanya gannanyini lyo omutuufu,luganda
+2734,65,Amagye tegalina kwetaba mu byabufuzi n'okukola ebintu byonna ebyekuusa ku byobufuzi.,amagye tegalina kwetaba mu byabufuzi n'okukola ebintu byonna ebyekuusa ku byobufuzi,luganda
+2803,65,Okwemulugunya kwonna okukwata ku mpereza z'emmotoka ezitambuza abalwadde zirina kutwalibwa eri abakulu ba disitulikiti.,okwemulugunya kwonna okukwata ku mpeereza z'emmotoka ezitambuza abalwadde zirina okutwalibwa eri abakulu ba disitulikiti,luganda
+2827,157,"Omuwendo gw'abakyala b'embuto abafa nga bali mbuto, nga bazaala, oba nga baakamala okuzaala kweyongera.",omuwendo gwabakyala b'embuto abafa nga bali mbuto nga bazaala oba nga bakamala okuzaala kweyongera,luganda
+2842,157,Obwakabaka n'obwami bukyaliwo.,obwakabaka n'obwami bukyaliwo,luganda
+3009,157,Abakulembeze b'amadiini beetaaga okwenyigira mu mirimu gy'obusuubuzi okulongoosa obulamu bwabwe.,abakulembeze bamadiini beetaaga okwenyigira mu mirimu gy'obusuubuzi okulongoosa obulamu bwabwe,luganda
+3231,238,Omukyala yayanjulidde bazadde be omwami.,omukyala yayanjulidde bazadde be omwami,luganda
+3317,172,Wajja kubaawo pulogulaamu za sikaala eri abo abanaakola obulungi.,wajja kubaawo pulogulaamu za sikaala eri abo abanaakola obulungi,luganda
+3338,63,Kya mugaso okukuuma n'okulabirira obutonde n'obulamu bw'ebisolo by'okuttale.,kya mugaso okukuuma n'okulabirira obutonde n'obulamu bw'ebisolo by'okutale,luganda
+3375,172,Omukungu aweereddwa oluwummula.,omukungu aweereddwa oluwummula,luganda
+3377,172,Ebikozesebwa mu masomero bijja kugabanyizibwa mu masomero ana mu bitundu by'obukiikakkono.,ebikozesebwa mu masomero bijja kugabanyizibwa mu masomero ana mu bitundu by'obukiika kono,luganda
+3430,220,Abanoonyiboobubudamu tebalina mmere emala kubeezaawo bulamu bwabwe.,abanoonyiboobubudamu tebalina mmere emala kubeezaawo obulamu bwabwe,luganda
+3443,220,Amasomero gateekeddwa okuwa abayizi ekyokulya.,amasomero gateekeddwa okuwa abayizi ekyokulya,luganda
+3469,220,Gvaumenti ejja kwongeza ku nfulumya y'amasannyalaze okuva ku bbibiro lry'e Karuma.,gavumenti ejja kwongeza ku nfuluma eyamasanyalaze okuva ku bbibiro lye kaluma,luganda
+3474,220,Paaka ya takisi nnungi nnyo okukoleramu emirimu.,paaka ya takii nungi nnyo okukoleramu emirimu,luganda
+3503,220,Ebisolo by'omu nsiko bireeta ssente okuva ebweru.,ebisolo by'omunsiko bireeta ssente okuva ebweru,luganda
+3510,220,"Waliwo obwanguyirwa mu kutuuka mu bbanka, amasomero n'obutale.",waliwo okwanguyirwa mu kutuuka mu bbanka amasomero n'obutale,luganda
+3527,220,Yasaba abantu okwongera okuwagira abalenzi okutuusa lwe bamaliriza emisomo gyabwe.,yasaba abantu okwongera okuwagira abalenzi okutuusa lwebamaliriza emisomo gyabe,luganda
+3550,220,Ettaka kye kimu ku by'obugagga ebisingira ddala jjajja waffe omukyala bye yatulekera.,ettaka kye kimu ku byobugaga ebisingira ddala jajja waffe omukyala byeyatulekera,luganda
+3589,220,Akakiiko ka poliisi akakwasisa empisa kaamalawo obutakkaanya.,akakiiko ka poliisi akakwasisa empisa kamalawo obutakkaanya,luganda
+3682,184,Omunoonyereza ku misango alina kukola ki?,omunoonyereza ku musango alina kukola ki,luganda
+3740,184,Ennyanja Nalubaale mpanvu kyenkana ki?,ennyanja nnalubaale mpanvu kye nkana ki,luganda
+3834,52,Baakubaganya ebirowozo ku kusoomoozebwa abayizi kwe basanga mu ssomero.,baakubaganya ebirowoozo ku kusomoozebwa abayizi kwe basanga mu ssomero,luganda
+3857,52,Ekidyeri kisomba emirundi esatu mu lunaku.,ekidyeri kisomba emirundi esatu mu lunaku,luganda
+3908,228,Omuwendo gw'abantu abaagala okugula gusalawo bungi ki obulina okuleetebwa.,omuwendo gw'abantu abagala okugula gusalawo bungi ki obulina okuleetebwa,luganda
+4026,9,Ababundabunda b'ebaziza Katonda olw'okubasindikira abagabi b'obuyambi okubayamba.,ababundabunda beebazizza katonda ol'okubasindikira abagabi b'obuyambi okubayamba,luganda
+4130,9,Abasomi mu bibiina ebya kamalirizo bajja kuddayo ku ntandiikwa y'omwezi gw'omukaaga.,abasomi mu bibiina ebyakamalirizo bajja kuddayo ku ntandikwa yomwezi gw'omukaaga,luganda
+4167,9,Abantu baanyiiga olw'abantu abamu obutaagala kuzzaayo ssente.,abantu banyiiga olw'abantu abamu butaagala kuzzaayo ssente,luganda
+4169,9,Abantu b'ekitundu balina okufuna ebyetaagisa nga gavumenti bwe yabasuubiza.,abantu b'ekitundu balina okufuna ebyetaagisa nga gavumenti bwe yabasuubiza,luganda
+4239,10,Bannamateeka b'omuwawaabirwa baagamba nti baagala okulaba obwenkanya nga bukolebwa.,bannamateeka b'omuwawaabirwa baagamba nti baagala okulaba obwenkanya nga bukolebwa,luganda
+4283,10,Abantu basanyufu olw'obuyambi bw'emmere okuva mu gavumenti.,abantu basanyufu olw'obuyambi bw'emmere okuva mu gavumenti,luganda
+4297,10,Abantu basiimye ekitongole olw'ebyo bye kigezaako okubakolera.,abantu basiimye ekitongole olw'ebyo bye kigezaako okubakolera,luganda
+4298,10,Akakiiko akakubirizi kayina obukuubagano n'ekitongole ky'amawulire ekya West Nile press association.,akakiiko akakubirizi kalina obukuubagano n'ekitongole ky'amawulire ekya west nightr presc association,luganda
+4314,240,"Nga weeyambisa emikutu gy'amawulire, osobola okutuuka ku  bantu bangi omulundi gumu.",nga weyambisa emikutu gyamawulire osobola okutuuka ku bantu bangi omulundi gumu,luganda
+4358,10,Abakulembeze b'eddiini balina okuba abeetoowaze ate nga ba mpisa.,abakulembeze b'eddiini balina okuba abeetoowaze ate nga bampisa,luganda
+4408,10,Kirungi okulaga okusiima.,kirungi okulaga okusiima,luganda
+4414,10,"Buli lw'okola ekintu ekitali kituufu, bambi weetonde.",buli lwokola ekintu ekitali kituufu bambi weetonde,luganda
+4567,240,Buli mulwadde ajja kuba n'omujjanjabi omu yekka.,buli mulwadde ajja kubanaomujjanjabi omu yekka,luganda
+4611,214,Nteekateeka ki ezimu ku ziteekeddwawo okulwanyisa akawuka ka kolona?,enteekateeka ki ezimu oziteekeddwawo okulwanyisa akawuka ka kolona,luganda
+4659,11,Abatembeeyi abeewandiisa beemulugunya ku bukyafu obuli mu katale.,abatembeye abewandiisa beemulugunya ku bukyafu obuli mu katale,luganda
+4692,11,Tuyinayo omulwadde yenna leero?,tulinayo mulwadde yenna leero,luganda
+4693,11,Akawuka ka kolona kasaasaana mangu.,akawuka ka colona kasaasaana mangu,luganda
+4764,11,Obuli bw'enguzi kye ki?,obuli bw'enguzi kye ki,luganda
+4799,11,Kakensa yakolokose empapula ze ez'obuyigirize.,kakensaayo kolokosa empapula ze ez'obuyigirize,luganda
+4875,149,Tekinologiya aggulawo enzigi z'emikisa empya okukola bizinensi.,tekinologiya agulawo enzigi z'emikisa empya okukola bizinensi,luganda
+4899,149,Tulindiridde n'obugumiikiriza okuteekayo ebitala by'oku nguudo.,tulindiridde n'obugumiikiriza okuteekayo ebitaala byokunguudo,luganda
+4935,149,Abalimi abasinga balima ebirime nga bya kutunda.,abalimi abasinga balima ebirime nga byakutunda,luganda
+4963,149,Abakulembeze asiimye ttiimu y'eggwanga ey'omupiira gw'ebigere olw'okukola obulungi.,omukulembeze asiimye tiimu y'eggwanga ey'omupiira gw'ebigere olwokukola obulungi,luganda
+4970,149,Abawagizi b'omupiira baagala ttiimu ewangula.,abawagizi b'omupiira bagala ttiimu ewangula,luganda
+4993,149,"Enzige bwe zirumba ebirime, zoonoona ebyobulimi byonna.",enzige bwe zirumba ebirime zono n'ebyobulimi byonna,luganda

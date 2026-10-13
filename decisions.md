@@ -1,6 +1,6 @@
 # Decisions (latest source of truth)
 
-Last updated: 2026-10-12
+Last updated: 2026-10-13
 
 ## Scope
 - Final-year project: code-switched Luganda-English speech recognition. Nothing else.
@@ -29,6 +29,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - [ ] Ask Makerere: may we add tags to a private copy of the CC BY-NC-ND corpus?
 - [ ] UCU ethics route and consent form
 - [ ] Annotation rules v0 (loanwords, spelling)
+- [ ] Luganda speaker to check FLEURS reference spellings (e.g. emere vs emmere)
 - [ ] Rewrite Research Intro draft 3 without the finance framing; add the Makerere single-language-guideline point to the SLR
 
 ## Rules of the repo
@@ -43,3 +44,16 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
   - Foreign names are spelled phonetically ("recep tayyip erdoğan" -> "recapt type e dogan").
   - By FLEURS gender code (0 = male if the class order is male/female): 0 -> WER 0.451 (174 clips); 1 -> 0.383 (549 clips). Number of speakers unknown, so no conclusion yet.
   - Takeaway: read-speech baseline is about 40% WER but only about 8% CER. The code-switched test set will be compared against this.
+- 2026-10-13: SALT multispeaker-lug (access granted; CC-BY-SA-4.0), test split, 99 clips, 746 words, 28 speakers: WER 0.209, CER 0.030, cer_loose 0.024. results/mms_salt_lug.csv.
+  - Ignoring doubled letters (e.g. kkooti vs kooti), WER drops to 0.160, so about 5 points come from consonant and vowel length.
+  - SALT references use standard doubling; FLEURS ones look inconsistent. This may explain part of the FLEURS gap (0.399 vs 0.209), but different sentences and speakers, so not proven.
+  - English names inside Luganda sentences fail ("West Nile press association" -> "west nightr presc association"); loanwords like America/kolona are spelled Luganda-style. Small, but it is the loanword-versus-switch question for the annotation rules.
+
+## Model and data findings (2026-10-13)
+- Sunbird/asr-whisper-large-v3-salt (gated, access granted, MIT): trained on SALT, Common Voice (Luganda, Swahili, Kinyarwanda), FLEURS and Makerere Yogera. So SALT and FLEURS are not clean tests for it; only our own recordings are. Its own reported Luganda WER: 0.142 (SALT text), CER 0.029; Ugandan English WER 0.018.
+- It needs a language token per run (lug or eng, or auto-detect). Code-switched speech forces a choice: a planned experiment (lug vs eng vs auto).
+- Makerere on Hugging Face: no official ASR checkpoint found. AI-Lab-Makerere/lg_en and en_lg look like translation models (unverified). allandclive/MakerereRadioSpeech_20Hrs is a third-party re-upload of the 20 h radio corpus, no licence shown; original is CC BY-NC-ND 4.0 on Zenodo (restricted). Not used until supervisor and Makerere confirm.
+
+- 2026-10-13: Sunbird/asr-whisper-large-v3-salt (language token for lug prints as <|ba|>, which is expected: the model reuses an old token slot) on SALT multispeaker-lug test, 99 clips, 746 words: WER 0.133 (MMS 0.209). In-domain for this model (trained on SALT), so not a fair head-to-head. CER not yet computed (CSV not in repo).
+- Makerere on Hugging Face, checked via page fetch: AI-Lab-Makerere/lg_en is a Marian machine-translation model (AutoNLP), not speech. en_lg not opened, probably the same. satvik-dixit/asr_makerere has no model card (unknown). allandclive/MakerereRadioSpeech_20Hrs: personal account, card gives no source, licence or authors; relation to the official Zenodo release unconfirmed.
+- 2026-10-13: Scored results/whisper_salt_lug.csv: Sunbird Whisper (lug token) on SALT test, 99 clips, 746 words: WER 0.133, CER 0.024, cer_loose 0.022; 42/99 sentences exact (MMS: 26/99, WER 0.209, CER 0.030). Ignoring doubled letters: Whisper 0.106, MMS 0.160. Whisper kept "West Nile Press Association" as English; MMS wrote "west nightr presc association". Whisper trained on SALT, so in-domain; hypothesis only: it handles embedded English better. To test on real code-switched speech.
