@@ -47,3 +47,21 @@ def test_cer_and_loose_cer():
     assert abs(out.loc["all", "cer"] - 1 / 8) < 1e-9     # 1 deletion / 8 chars
     assert out.loc["all", "cer_loose"] == 0              # spacing ignored
     assert out.loc["all", "wer"] == 1.0                  # but WER sees 2 words wrong
+
+
+def test_report_summarise_and_mistakes(tmp_path):
+    import pandas as pd
+    from cs_asr.report import summarise, show_mistakes
+    p = tmp_path / "run.csv"
+    pd.DataFrame({
+        "id": [1, 2],
+        "reference": ["ekkooti kya mugaso", "buli omu"],
+        "hypothesis": ["ekooti kya mugaso", "buli omu"],
+        "utt_type": ["luganda", "luganda"],
+    }).to_csv(p, index=False)
+    s = summarise({"demo": str(p)}).iloc[0]
+    assert s["utts"] == 2 and s["words"] == 5
+    assert abs(s["wer"] - 1 / 5) < 1e-9          # one word wrong out of 5
+    assert s["wer_no_double_letters"] == 0       # only letter length differed
+    assert s["exact_sentences"] == "1/2"
+    assert list(show_mistakes(str(p))["id"]) == [1]
