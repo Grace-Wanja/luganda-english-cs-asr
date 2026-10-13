@@ -35,4 +35,11 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - Never commit audio, data, model files, consent forms or speaker details (see .gitignore).
 
 ## Results so far
-- 2026-10-13: MMS-1B-all (Luganda adapter) on 20 FLEURS lg_ug test clips: WER 0.408 (397 words). Small sample. Reading the rows, much of it is spelling and spacing (word boundaries, apostrophes, double consonants, reference typos), not mishearing. Plan: report CER and cer_loose beside WER, and settle spacing/apostrophe/loanword spelling in the annotation rules. Next: run on all 723 test clips.
+- 2026-10-13: MMS-1B-all (Luganda adapter) on 20 FLEURS lg_ug test clips: WER 0.408 (397 words). Small sample. Reading the rows, much of it is spelling and spacing (word boundaries, apostrophes, double consonants, reference typos), not mishearing. Plan: report CER and cer_loose beside WER, and settle spacing/apostrophe/loanword spelling in the annotation rules.
+- 2026-10-13: Same model on all 723 FLEURS lg_ug test clips (339 unique sentences, about 2 speakers each): WER 0.399, CER 0.079, cer_loose 0.071 (12,661 words). results/mms_fleurs_test_full.csv.
+  - Words: 63% correct, 32% substituted, 4% deleted, 3% inserted.
+  - Of 3,958 one-to-one substituted words, 62% are within 1-2 characters of the reference. Another 157 reference words differ only by spaces/apostrophes.
+  - Reference spelling looks non-standard in places (model writes "emmere", "ekkalaamu" where the reference has "emere", "ekalaamu"); a Luganda speaker should confirm before we claim it.
+  - Foreign names are spelled phonetically ("recep tayyip erdoğan" -> "recapt type e dogan").
+  - By FLEURS gender code (0 = male if the class order is male/female): 0 -> WER 0.451 (174 clips); 1 -> 0.383 (549 clips). Number of speakers unknown, so no conclusion yet.
+  - Takeaway: read-speech baseline is about 40% WER but only about 8% CER. The code-switched test set will be compared against this.
