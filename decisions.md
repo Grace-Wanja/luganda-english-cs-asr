@@ -48,3 +48,9 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
   - Ignoring doubled letters (e.g. kkooti vs kooti), WER drops to 0.160, so about 5 points come from consonant and vowel length.
   - SALT references use standard doubling; FLEURS ones look inconsistent. This may explain part of the FLEURS gap (0.399 vs 0.209), but different sentences and speakers, so not proven.
   - English names inside Luganda sentences fail ("West Nile press association" -> "west nightr presc association"); loanwords like America/kolona are spelled Luganda-style. Small, but it is the loanword-versus-switch question for the annotation rules.
+
+## Model and data findings (2026-10-13)
+- Sunbird/asr-whisper-large-v3-salt (gated, access granted, MIT): trained on SALT, Common Voice (Luganda, Swahili, Kinyarwanda), FLEURS and Makerere Yogera. So SALT and FLEURS are not clean tests for it; only our own recordings are. Its own reported Luganda WER: 0.142 (SALT text), CER 0.029; Ugandan English WER 0.018.
+- It needs a language token per run (lug or eng, or auto-detect). Code-switched speech forces a choice: a planned experiment (lug vs eng vs auto).
+- Makerere on Hugging Face: no official ASR checkpoint found. AI-Lab-Makerere/lg_en and en_lg look like translation models (unverified). allandclive/MakerereRadioSpeech_20Hrs is a third-party re-upload of the 20 h radio corpus, no licence shown; original is CC BY-NC-ND 4.0 on Zenodo (restricted). Not used until supervisor and Makerere confirm.
+
