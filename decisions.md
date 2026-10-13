@@ -1,6 +1,6 @@
 # Decisions (latest source of truth)
 
-Last updated: 2026-10-12
+Last updated: 2026-10-13
 
 ## Scope
 - Final-year project: code-switched Luganda-English speech recognition. Nothing else.
@@ -29,6 +29,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - [ ] Ask Makerere: may we add tags to a private copy of the CC BY-NC-ND corpus?
 - [ ] UCU ethics route and consent form
 - [ ] Annotation rules v0 (loanwords, spelling)
+- [ ] Luganda speaker to check FLEURS reference spellings (e.g. emere vs emmere)
 - [ ] Rewrite Research Intro draft 3 without the finance framing; add the Makerere single-language-guideline point to the SLR
 
 ## Rules of the repo
@@ -43,3 +44,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
   - Foreign names are spelled phonetically ("recep tayyip erdoğan" -> "recapt type e dogan").
   - By FLEURS gender code (0 = male if the class order is male/female): 0 -> WER 0.451 (174 clips); 1 -> 0.383 (549 clips). Number of speakers unknown, so no conclusion yet.
   - Takeaway: read-speech baseline is about 40% WER but only about 8% CER. The code-switched test set will be compared against this.
+- 2026-10-13: SALT multispeaker-lug (access granted; CC-BY-SA-4.0), test split, 99 clips, 746 words, 28 speakers: WER 0.209, CER 0.030, cer_loose 0.024. results/mms_salt_lug.csv.
+  - Ignoring doubled letters (e.g. kkooti vs kooti), WER drops to 0.160, so about 5 points come from consonant and vowel length.
+  - SALT references use standard doubling; FLEURS ones look inconsistent. This may explain part of the FLEURS gap (0.399 vs 0.209), but different sentences and speakers, so not proven.
+  - English names inside Luganda sentences fail ("West Nile press association" -> "west nightr presc association"); loanwords like America/kolona are spelled Luganda-style. Small, but it is the loanword-versus-switch question for the annotation rules.
