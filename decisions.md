@@ -33,3 +33,6 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 
 ## Rules of the repo
 - Never commit audio, data, model files, consent forms or speaker details (see .gitignore).
+
+## Results so far
+- 2026-10-13: MMS-1B-all (Luganda adapter) on 20 FLEURS lg_ug test clips: WER 0.408 (397 words). Small sample. Reading the rows, much of it is spelling and spacing (word boundaries, apostrophes, double consonants, reference typos), not mishearing. Plan: report CER and cer_loose beside WER, and settle spacing/apostrophe/loanword spelling in the annotation rules. Next: run on all 723 test clips.

@@ -33,3 +33,17 @@ def test_empty_reference_is_dropped_not_crashed():
     df = pd.DataFrame({"reference": ["", "a b"], "hypothesis": ["x", "a b"],
                        "utt_type": ["luganda", "luganda"]})
     assert stratified_wer(df).set_index("group").loc["all", "n_utts"] == 1
+
+
+def test_curly_apostrophe_is_not_a_word_break():
+    assert normalize("obw\u2019e") == "obw'e"
+
+
+def test_cer_and_loose_cer():
+    # "mu mugga" vs "mumugga": one missing space.
+    df = pd.DataFrame({"reference": ["mu mugga"], "hypothesis": ["mumugga"],
+                       "utt_type": ["luganda"]})
+    out = stratified_wer(df).set_index("group")
+    assert abs(out.loc["all", "cer"] - 1 / 8) < 1e-9     # 1 deletion / 8 chars
+    assert out.loc["all", "cer_loose"] == 0              # spacing ignored
+    assert out.loc["all", "wer"] == 1.0                  # but WER sees 2 words wrong
