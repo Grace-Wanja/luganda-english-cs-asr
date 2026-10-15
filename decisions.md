@@ -30,7 +30,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - [ ] UCU ethics route and consent form
 - [ ] Annotation rules v0 (loanwords, spelling)
 - [ ] Luganda speaker to check FLEURS reference spellings (e.g. emere vs emmere)
-- [ ] Rewrite Research Intro draft 3 without the finance framing; add the Makerere single-language-guideline point to the SLR
+- [ ] Rewrite Research Intro draft 3 without the finance framing; ~~add the Makerere single-language-guideline point to the SLR~~ (CORRECTED 15 Oct 2026: do NOT add a 'single-language guideline' claim; Mukiibi et al. 2022 does not say this. It says guidelines were written by Luganda linguists and is silent on English words and code-switching.)
 
 ## Rules of the repo
 - Never commit audio, data, model files, consent forms or speaker details (see .gitignore).
@@ -57,3 +57,4 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - 2026-10-13: Sunbird/asr-whisper-large-v3-salt (language token for lug prints as <|ba|>, which is expected: the model reuses an old token slot) on SALT multispeaker-lug test, 99 clips, 746 words: WER 0.133 (MMS 0.209). In-domain for this model (trained on SALT), so not a fair head-to-head. CER not yet computed (CSV not in repo).
 - Makerere on Hugging Face, checked via page fetch: AI-Lab-Makerere/lg_en is a Marian machine-translation model (AutoNLP), not speech. en_lg not opened, probably the same. satvik-dixit/asr_makerere has no model card (unknown). allandclive/MakerereRadioSpeech_20Hrs: personal account, card gives no source, licence or authors; relation to the official Zenodo release unconfirmed.
 - 2026-10-13: Scored results/whisper_salt_lug.csv: Sunbird Whisper (lug token) on SALT test, 99 clips, 746 words: WER 0.133, CER 0.024, cer_loose 0.022; 42/99 sentences exact (MMS: 26/99, WER 0.209, CER 0.030). Ignoring doubled letters: Whisper 0.106, MMS 0.160. Whisper kept "West Nile Press Association" as English; MMS wrote "west nightr presc association". Whisper trained on SALT, so in-domain; hypothesis only: it handles embedded English better. To test on real code-switched speech.
+- Makerere Radio Speech Corpus, read via the paper (Mukiibi et al., LREC 2022, pp. 1945-1954; https://aclanthology.org/2022.lrec-1.208/; arXiv 2206.09790): 155 h released on Zenodo (doi 10.5281/zenodo.5855017), of which 20 h human-transcribed. Transcripts: written by Luganda linguists' guidelines, numbers as words, no punctuation, diacritics normalised; no stated rules for English words or code-switching. Paper has internal number inconsistencies (155 vs 161 h; 20 h vs 120.7 h used), results section not seen. Second-hand fetch summary, re-check against the PDF.
