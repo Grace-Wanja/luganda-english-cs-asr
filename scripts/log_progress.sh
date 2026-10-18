@@ -8,6 +8,8 @@ LOG=docs/progress-log.md
 TODAY=$(date +%F)
 grep -q "^## $TODAY\$" "$LOG" || printf '\n## %s\n' "$TODAY" >> "$LOG"
 for item in "$@"; do printf -- '- %s\n' "$item" >> "$LOG"; done
+git config user.name >/dev/null || git config user.name "Grace Wanja"
+git config user.email >/dev/null || git config user.email "gwanja256@gmail.com"
 git add -A
 git commit -m "Daily progress $TODAY: $1"
 git push -u origin HEAD
