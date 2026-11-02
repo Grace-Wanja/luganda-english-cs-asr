@@ -6,10 +6,10 @@ Current plan and open items: [decisions.md](decisions.md)
 
 ## Layout
 
-    src/cs_asr/     evaluation code (stratified WER)
-    scripts/        transcribe.py (run a model), score.py (print WER by group)
+    src/cs_asr/     the package: scoring (evaluate.py), manifest checks, model loading (asr.py), the csasr command (cli.py)
+    scripts/        scripts/transcribe.py and scripts/score.py, thin wrappers kept for the old commands
     tests/          run with `pytest`
-    docs/           manifest format, annotation rules (coming)
+    docs/           manifest format, annotation rules, progress log
     data/           local only, ignored by Git
     results/        small result tables
 
@@ -17,10 +17,20 @@ Current plan and open items: [decisions.md](decisions.md)
 
     python -m venv .venv
     .venv\Scripts\activate
-    pip install -r requirements.txt
+    pip install -e ".[dev]"
     pytest
 
-Model runs (`scripts/transcribe.py`) need a GPU, so use Google Colab for those.
+## The csasr command
+
+    csasr check-manifest data/manifests/pilot.csv
+    csasr transcribe --manifest data/manifests/pilot.csv --model mms --language lug --out results/mms_pilot.csv
+    csasr score results/mms_pilot.csv
+
+- `check-manifest` checks the CSV and the audio files (16 kHz mono WAV) against [docs/manifest_format.md](docs/manifest_format.md).
+- `transcribe` runs a model. Models are `mms` and `sunbird-whisper`; languages are `lug`, `eng` and (Whisper only) `auto`. `--model fake` does a dry run with no model. Real models need `pip install -e ".[models]"` and a GPU, so use Google Colab for those.
+- `score` prints WER, CER and cer_loose overall and per `utt_type`.
+
+`requirements.txt` is kept for the Colab notebook. `pyproject.toml` is the source for the package.
 
 ## Rule
 

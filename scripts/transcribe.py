@@ -1,41 +1,27 @@
-"""Run a pretrained CTC model over a manifest and write hypotheses.
+"""Run a pretrained model over a manifest and write hypotheses.
+
+Kept so the old command still works. It now calls the same code as `csasr transcribe`:
 
     python scripts/transcribe.py --manifest data/manifests/test.csv \
         --model facebook/mms-1b-all --lang lug --out results/mms_test.csv
 
-NOT YET RUN against a real model. First run it on ~20 clips in Colab (GPU).
-For MMS, the Luganda adapter code is `lug`; if loading the adapter fails,
-check the model card for the languages it actually covers.
+Needs `pip install -e ".[models]"` and a GPU (use Google Colab).
 """
 import argparse
-import pandas as pd
-import librosa
-import torch
-from transformers import AutoProcessor, Wav2Vec2ForCTC
+import sys
+
+from cs_asr.asr import transcribe_manifest
 
 p = argparse.ArgumentParser()
 p.add_argument("--manifest", required=True)
 p.add_argument("--model", default="facebook/mms-1b-all")
-p.add_argument("--lang", default=None, help="adapter language code, e.g. lug")
+p.add_argument("--lang", default="lug", help="lug, eng or auto")
 p.add_argument("--data-root", default="data")
 p.add_argument("--out", required=True)
 a = p.parse_args()
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
-processor = AutoProcessor.from_pretrained(a.model)
-model = Wav2Vec2ForCTC.from_pretrained(a.model).to(device).eval()
-if a.lang:
-    processor.tokenizer.set_target_lang(a.lang)
-    model.load_adapter(a.lang)
-
-df = pd.read_csv(a.manifest)
-hyps = []
-for path in df["audio_path"]:
-    audio, _ = librosa.load(f"{a.data_root}/{path}", sr=16000, mono=True)
-    inputs = processor(audio, sampling_rate=16000, return_tensors="pt").to(device)
-    with torch.no_grad():
-        logits = model(**inputs).logits
-    hyps.append(processor.decode(torch.argmax(logits, dim=-1)[0]))
-df["hypothesis"] = hyps
-df.to_csv(a.out, index=False)
+try:
+    transcribe_manifest(a.manifest, model=a.model, language=a.lang, data_root=a.data_root, out=a.out)
+except (ValueError, RuntimeError, FileNotFoundError) as exc:
+    sys.exit(f"error: {exc}")
 print(f"wrote {a.out}")
