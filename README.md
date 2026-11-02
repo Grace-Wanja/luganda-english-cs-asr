@@ -4,12 +4,14 @@ Final-year project: how well do pretrained speech models handle code-switched Lu
 
 Current plan and open items: [decisions.md](decisions.md)
 
+Ordered steps to the working MVP and the final project: [docs/mvp-pipeline.md](docs/mvp-pipeline.md)
+
 ## Layout
 
     src/cs_asr/     evaluation code (stratified WER)
     scripts/        transcribe.py (run a model), score.py (print WER by group)
     tests/          run with `pytest`
-    docs/           manifest format, annotation rules (coming)
+    docs/           MVP pipeline, manifest format, annotation rules, progress log
     data/           local only, ignored by Git
     results/        small result tables
 
