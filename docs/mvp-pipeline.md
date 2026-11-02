@@ -1,6 +1,6 @@
 # MVP pipeline
 
-Last updated: 2026-11-03
+Last updated: 2026-11-03 (status table added)
 
 The ordered path from where the project is now to a working, packaged MVP, and then to the full final-year project. Work top to bottom. Tick a step only when its "Done when" is true.
 
@@ -25,6 +25,21 @@ A person opens a link on a phone, records or uploads 10 to 15 seconds of Luganda
 - Out of scope: logins, user accounts, databases, user history, training or fine-tuning a model, other languages, financial scoring.
 
 Sizes are rough guesses: S is up to 1 hour, M is 2 to 3 hours, L is half a day or more.
+
+## Where each step stands (3 Nov 2026)
+
+| Step | State |
+|------|-------|
+| 0. Open facts | Yours to do (consent, submission date, Mr. Osolo's answer) |
+| 1. Package the toolkit | Built, PR #25 open. Not done until `requirements.txt` is pinned after a good Colab run |
+| 2. Pilot data to a manifest | Yours to do. `csasr check-manifest` is ready to check it (in #25) |
+| 3. First pilot score | Waits for step 2. Needs a Colab GPU run |
+| 4. Inference API | Built and tested with a fake model, PR #26 open. No real model served yet. Dockerfile not built yet |
+| 5. Host the API | Notes only, PR #28. Needs a host chosen and timed |
+| 6. Front end | Built and browser-tested, PR #27 open. Not tried on a real phone or published yet |
+| 7. Tag the MVP | After 1 to 6 are merged and the demo works end to end with a real model |
+
+Merge order: #25, then #26, then #27 and #28. #26 is built on #25.
 
 ---
 
@@ -55,9 +70,9 @@ Sizes are rough guesses: S is up to 1 hour, M is 2 to 3 hours, L is half a day o
 - In Git: aggregate numbers only. No row-level CSV of our own recordings, because it contains participants' speech.
 
 ### Step 4. Inference API (M)
-- Do: add `api/` with a FastAPI app: `POST /transcribe` takes audio, `model` and `language`, and returns JSON with the transcript; `GET /health`; load the model on first request; add a `Dockerfile`.
+- Do: add `src/cs_asr/api.py`, a FastAPI app: `POST /transcribe` takes audio, `model` and `language`, and returns JSON with the transcript; `GET /health`; load the model on first request; add a `Dockerfile`.
 - Done when: a `curl` call with a short clip returns a transcript on a local machine or in Colab.
-- In Git: `api/`, `Dockerfile`, a short test using a tiny synthetic audio file.
+- In Git: `src/cs_asr/api.py`, `Dockerfile`, tests using a fake model and a tiny synthetic audio file.
 
 ### Step 5. Host the API (L)
 - Do: choose a host and deploy. First try a Hugging Face Space using the Docker app type; check its speed and limits before relying on it (not tested yet). Fallback for demo days: run the API in Colab behind a tunnel. Keep a few pre-computed examples ready in case the live service is slow. Load the weights from Hugging Face at start-up using a token stored as a secret.
