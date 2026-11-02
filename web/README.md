@@ -1,0 +1,30 @@
+# web/
+
+A static page, no build step: record or upload a clip, pick the language setting and model, and see the transcript. It talks to the transcription API (`src/cs_asr/api.py`).
+
+## Run it on your computer
+
+    python -m http.server 8000 --directory web
+
+Open `http://localhost:8000/?api=http://localhost:7860` with the API running (for example `CS_ASR_BACKEND=fake uvicorn cs_asr.api:app --port 7860` for fake answers). The microphone works on `localhost` and on https pages only.
+
+## Where the page finds the service
+
+In this order: the `?api=` address in the link (it is remembered in the browser), the address saved under **Connection** on the page, then `config.js`. Once the service is hosted, put its address in `config.js`. On a demo day, if the host is slow or down, paste a different address under **Connection** (for example a Colab tunnel) without changing any code.
+
+## What it does
+
+- Records up to 30 seconds with the microphone, or takes an uploaded audio file.
+- Converts the audio to 16 kHz mono WAV inside the browser before sending it, so phone recordings in any format work.
+- Disables Auto-detect when only MMS is chosen, because MMS has no such setting.
+- "Compare both" sends the same clip to both models and shows the transcripts one under the other.
+- Shows a yellow notice when the service is in test mode (placeholder answers).
+- Can be installed to the home screen (web manifest and a service worker that keeps the page, never the audio or transcripts).
+
+## Publish it
+
+One time: repository Settings > Pages > Source: GitHub Actions. Then Actions > pages > Run workflow. The workflow publishes this folder.
+
+## Tests
+
+`tests/test_web_page.py` drives the page in a real browser with a fake microphone. It is skipped unless Playwright is installed (`pip install playwright`, then `playwright install chromium`). To use a Chromium you already have, set `CHROMIUM_PATH` to its executable.
