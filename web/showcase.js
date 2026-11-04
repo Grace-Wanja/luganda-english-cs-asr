@@ -13,6 +13,7 @@ function el(tag, cls, text) {
   return n;
 }
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
+const pct2 = (x) => `${(x * 100).toFixed(2)}%`; // CER is small, so keep two decimals
 
 // ---------- routing ----------
 
@@ -148,7 +149,7 @@ function setupResults(data) {
     `On the ${data.clips.length} SALT clips, at least one word is wrong in ${wrong("mms")} clips for MMS and ${wrong("whisper")} for Sunbird Whisper.`;
   $("results-table").tBodies[0].replaceChildren(...data.runs.map((r) => {
     const tr = el("tr");
-    for (const v of [r.model, r.dataset, r.clips, r.words.toLocaleString("en"), pct(r.wer), pct(r.cer)]) tr.append(el("td", "", String(v)));
+    for (const v of [r.model, r.dataset, r.clips, r.words.toLocaleString("en"), pct(r.wer), pct2(r.cer)]) tr.append(el("td", "", String(v)));
     return tr;
   }));
 }

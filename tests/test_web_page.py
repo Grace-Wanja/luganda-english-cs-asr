@@ -174,7 +174,8 @@ def test_results_page_shows_the_baselines(browser, servers):
 def test_navigation_switches_pages(browser, servers):
     page = open_view(browser, servers, "overview", "#hero-proof")
     page.click('nav a[data-nav="results"]')
-    assert page.is_visible("#h-results") and not page.is_visible("#h-overview")
+    page.wait_for_selector("#h-results", state="visible")
+    assert not page.is_visible("#h-overview")
     assert page.get_attribute('nav a[data-nav="results"]', "aria-current") == "page"
     page.goto(servers.split("?")[0] + "#/nonsense")  # an unknown address falls back to the overview
-    assert page.is_visible("#h-overview")
+    page.wait_for_selector("#h-overview", state="visible")
