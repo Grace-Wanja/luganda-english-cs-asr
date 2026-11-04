@@ -4,12 +4,14 @@ Final-year project: how well do pretrained speech models handle code-switched Lu
 
 Current plan and open items: [decisions.md](decisions.md)
 
+Ordered steps to the working MVP and the final project: [docs/mvp-pipeline.md](docs/mvp-pipeline.md)
+
 ## Layout
 
     src/cs_asr/     the package: scoring (evaluate.py), manifest checks, model loading (asr.py), the csasr command (cli.py)
     scripts/        scripts/transcribe.py and scripts/score.py, thin wrappers kept for the old commands
     tests/          run with `pytest`
-    docs/           manifest format, annotation rules, progress log
+    docs/           MVP pipeline, manifest format, annotation rules, progress log
     data/           local only, ignored by Git
     results/        small result tables
 
