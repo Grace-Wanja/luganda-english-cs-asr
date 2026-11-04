@@ -32,6 +32,20 @@ Current plan and open items: [decisions.md](decisions.md)
 
 `requirements.txt` is kept for the Colab notebook. `pyproject.toml` is the source for the package.
 
+## The API
+
+A small web service that takes a short clip (up to 30 seconds) and returns a transcript. The web page talks to this.
+
+    pip install -e ".[api]"
+    CS_ASR_BACKEND=fake uvicorn cs_asr.api:app --port 7860     # fake answers, no model needed
+    curl -F file=@clip.wav -F model=mms -F language=lug http://localhost:7860/transcribe
+
+- `GET /health` says whether it is running and which models are loaded. `GET /models` lists the models and their language settings.
+- `POST /transcribe` takes `file`, `model` (`mms` or `sunbird-whisper`) and `language` (`lug`, `eng`, or `auto` for Whisper only). It returns the text, the audio length and the processing time.
+- Audio is processed in memory and not stored or logged.
+- Real models need `pip install -e ".[api,models]"`, a Hugging Face token in `HF_TOKEN` for the gated Sunbird model, and a GPU for acceptable speed. Settings are listed at the top of `src/cs_asr/api.py`.
+- `Dockerfile` packages the API (written, not built yet).
+
 ## Rule
 
 Audio, transcripts, consent forms and model files are never committed.

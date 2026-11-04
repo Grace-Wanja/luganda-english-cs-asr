@@ -21,10 +21,15 @@ models = [
     "accelerate",
     "huggingface_hub",
     "torch",
-    "torchaudio",
     "transformers",
 ]
-dev = ["pytest"]
+# The hosted API (uvicorn cs_asr.api:app). Add "models" to serve real models.
+api = [
+    "fastapi",
+    "python-multipart",
+    "uvicorn",
+]
+dev = ["httpx", "pytest"]
 
 [project.scripts]
 csasr = "cs_asr.cli:main"
