@@ -47,7 +47,7 @@ function setService(state, text) { els.service.dataset.state = state; els.servic
 
 async function checkService(attempt = 0) {
   if (!apiBase) {
-    setService("down", "No transcription service is connected. Add its address under Connection.");
+    setService("down", "Live mode is off because no transcription service is connected. The Errors and Results pages still work. To go live, add its address under Connection.");
     return false;
   }
   try {

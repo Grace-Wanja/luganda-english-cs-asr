@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Luganda-English transcription</title>
-  <meta name="description" content="Record a sentence that mixes Luganda and English and see what two speech recognition models hear.">
-  <meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+  <title>Luganda-English Speech Check</title>
+  <meta name="description" content="Where do speech recognition models go wrong when Luganda and English mix in one sentence? Saved results, error examples and a live recorder.">
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F151D" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -13,81 +13,222 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="top">
-      <h1>Luganda-English transcription</h1>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="#/overview">Luganda-English Speech Check</a>
+      <nav aria-label="Pages">
+        <a href="#/overview" data-nav="overview">Overview</a>
+        <a href="#/try" data-nav="try">Try it</a>
+        <a href="#/errors" data-nav="errors">Errors</a>
+        <a href="#/results" data-nav="results">Results</a>
+        <a href="#/about" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- Overview -->
+    <section data-view="overview" aria-labelledby="h-overview">
+      <h1 id="h-overview" class="hero-title">Where does speech recognition lose the thread when Luganda and English mix?</h1>
+      <p class="lede">Two open models listen to the same recordings. We mark every word they get wrong and look for a pattern.</p>
+
+      <figure class="proof" id="hero-proof" aria-label="A transcript with the wrong words marked">
+        <p class="proof-loading">Loading a real example...</p>
+      </figure>
+
+      <div class="split">
+        <div>
+          <h2>What we measure</h2>
+          <ul class="ruled">
+            <li>Do mistakes pile up where the speaker switches language?</li>
+            <li>Are English words harder than Luganda words, and how are loanwords treated?</li>
+            <li>Does telling the model "Luganda", "English" or "auto-detect" change the result?</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Where we are</h2>
+          <p>The numbers on this site come from two Luganda test sets that are not code-switched. They are the baseline. Our own recordings of mixed speech, with written rules for what counts as a switch, will be added next.</p>
+          <p class="actions-row">
+            <a class="button" href="#/errors">Browse the errors</a>
+            <a class="button quiet" href="#/try">Try a recording</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Try it -->
+    <section data-view="try" aria-labelledby="h-try" hidden>
+      <h1 id="h-try">Try a recording</h1>
       <p class="lede">Say a sentence that mixes Luganda and English, then see what each model hears.</p>
       <p id="service" class="service" role="status" aria-live="polite" data-state="checking">Checking the transcription service</p>
-    </header>
 
-    <div id="test-mode" class="notice" hidden>
-      Test mode. The service is returning placeholder text, not real transcripts.
-    </div>
-
-    <section class="stage" aria-label="Recorder">
-      <div class="wave">
-        <canvas id="wave" height="104" role="img" aria-label="Waveform of your recording. Nothing recorded yet."></canvas>
-        <div class="wave-foot"><span id="clock" class="clock" aria-hidden="true">0:00</span></div>
+      <div id="test-mode" class="notice" hidden>
+        Test mode. The service is returning placeholder text, not real transcripts.
       </div>
 
-      <div class="actions">
-        <button id="record" class="record" type="button">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="record-label">Record</span>
-        </button>
-        <label class="upload">
-          <input id="file" type="file" accept="audio/*">
-          <span>Upload a recording</span>
-        </label>
-      </div>
-      <p class="hint">Up to 30 seconds. Your audio is sent to the transcription service, used once and not saved.</p>
-    </section>
+      <div class="try-grid">
+        <div>
+          <section class="stage" aria-label="Recorder">
+            <div class="wave">
+              <canvas id="wave" height="104" role="img" aria-label="Waveform of your recording. Nothing recorded yet."></canvas>
+              <div class="wave-foot"><span id="clock" class="clock" aria-hidden="true">0:00</span></div>
+            </div>
 
-    <section class="settings" aria-label="Settings">
-      <fieldset>
-        <legend>Language setting</legend>
-        <div class="segmented">
-          <label><input type="radio" name="language" value="lug" checked><span>Luganda</span></label>
-          <label><input type="radio" name="language" value="eng"><span>English</span></label>
-          <label><input type="radio" name="language" value="auto"><span>Auto-detect</span></label>
+            <div class="actions">
+              <button id="record" class="record" type="button">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="record-label">Record</span>
+              </button>
+              <label class="upload">
+                <input id="file" type="file" accept="audio/*">
+                <span>Upload a recording</span>
+              </label>
+            </div>
+            <p class="hint">Up to 30 seconds. Your audio is sent to the transcription service, used once and not saved.</p>
+          </section>
+
+          <section class="settings" aria-label="Settings">
+            <fieldset>
+              <legend>Language setting</legend>
+              <div class="segmented">
+                <label><input type="radio" name="language" value="lug" checked><span>Luganda</span></label>
+                <label><input type="radio" name="language" value="eng"><span>English</span></label>
+                <label><input type="radio" name="language" value="auto"><span>Auto-detect</span></label>
+              </div>
+              <p class="note" id="language-note">Tells the model which language to expect. Mixed speech is hard for both.</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="model">Model</label>
+              <select id="model">
+                <option value="mms">MMS-1B-All</option>
+                <option value="sunbird-whisper">Sunbird Whisper large-v3</option>
+                <option value="both">Compare both</option>
+              </select>
+            </div>
+          </section>
         </div>
-        <p class="note" id="language-note">Tells the model which language to expect. Mixed speech is hard for both.</p>
-      </fieldset>
 
-      <div class="field">
-        <label for="model">Model</label>
-        <select id="model">
-          <option value="mms">MMS-1B-All</option>
-          <option value="sunbird-whisper">Sunbird Whisper large-v3</option>
-          <option value="both">Compare both</option>
-        </select>
+        <div>
+          <section class="results" aria-label="Transcripts" aria-live="polite">
+            <p id="empty" class="empty">Your transcript will appear here. Record a sentence or upload a file to start.</p>
+            <div id="result-list"></div>
+            <p id="error" class="error" role="alert" hidden></p>
+          </section>
+
+          <details class="connection">
+            <summary>Connection</summary>
+            <form id="connection-form">
+              <label for="api-url">Service address</label>
+              <input id="api-url" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+              <div class="row">
+                <button type="submit" class="plain">Save and check</button>
+                <span id="api-saved" class="note" role="status"></span>
+              </div>
+            </form>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="results" aria-label="Transcripts" aria-live="polite">
-      <p id="empty" class="empty">Your transcript will appear here.</p>
-      <div id="result-list"></div>
-      <p id="error" class="error" role="alert" hidden></p>
+    <!-- Errors -->
+    <section data-view="errors" aria-labelledby="h-errors" hidden>
+      <h1 id="h-errors">Where the errors fall</h1>
+      <p class="lede">The same 99 Luganda clips, read by both models. Each word is compared with the reference text.</p>
+
+      <ul class="legend" aria-label="How to read the marks">
+        <li><span class="w wrong">wrong</span> a word that was heard differently</li>
+        <li><span class="w missed">missed</span> a word that was left out</li>
+        <li><span class="w extra">extra</span> a word that was not said</li>
+      </ul>
+
+      <div class="filters">
+        <div class="field"><label for="errors-filter">Show</label>
+          <select id="errors-filter">
+            <option value="any">Clips with any wrong word</option>
+            <option value="all">All clips</option>
+            <option value="mms">Clips where MMS is wrong</option>
+            <option value="whisper">Clips where Sunbird Whisper is wrong</option>
+            <option value="mms-only">Only MMS is wrong</option>
+            <option value="whisper-only">Only Sunbird Whisper is wrong</option>
+            <option value="clean">Both models are right</option>
+          </select></div>
+        <div class="field"><label for="errors-sort">Order</label>
+          <select id="errors-sort">
+            <option value="worst">Most errors first</option>
+            <option value="order">Clip order</option>
+          </select></div>
+      </div>
+      <p id="errors-count" class="note" role="status"></p>
+      <div id="errors-list"></div>
+      <p><button id="errors-more" class="plain" type="button" hidden>Show more clips</button></p>
     </section>
 
-    <details class="connection">
-      <summary>Connection</summary>
-      <form id="connection-form">
-        <label for="api-url">Service address</label>
-        <input id="api-url" type="url" inputmode="url" placeholder="https://" autocomplete="off">
-        <div class="row">
-          <button type="submit" class="plain">Save and check</button>
-          <span id="api-saved" class="note" role="status"></span>
-        </div>
-      </form>
-    </details>
+    <!-- Results -->
+    <section data-view="results" aria-labelledby="h-results" hidden>
+      <h1 id="h-results">Baseline results</h1>
+      <p class="lede">Word error rate (WER) is the share of reference words that were wrong, missed or added. Lower is better.</p>
+      <div id="results-bars" class="ledger"></div>
+      <p id="results-clips" class="note"></p>
 
-    <footer class="foot">
-      <p>Part of a final-year project at Uganda Christian University on speech recognition for code-switched Luganda-English speech.</p>
-    </footer>
+      <h2>How to read these numbers</h2>
+      <ul class="ruled">
+        <li>Compare the two models on the same test set only. FLEURS and SALT use different sentences and speakers.</li>
+        <li>Sunbird Whisper was trained on SALT and FLEURS, so it is on familiar ground here. These scores show it reads Luganda well. They do not show how it handles mixed speech.</li>
+        <li>Neither set is code-switched. This is the "before" picture.</li>
+      </ul>
+
+      <h2>What our recordings will add</h2>
+      <ul class="ruled pending">
+        <li><span>Errors at the point where the speaker switches language</span><em>waiting for recordings</em></li>
+        <li><span>English words compared with Luganda words</span><em>waiting for recordings</em></li>
+        <li><span>Loanwords compared with true switches</span><em>waiting for recordings</em></li>
+        <li><span>Luganda, English and auto-detect settings</span><em>waiting for recordings</em></li>
+      </ul>
+
+      <h2>The numbers</h2>
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead><tr><th scope="col">Model</th><th scope="col">Test set</th><th scope="col">Clips</th><th scope="col">Words</th><th scope="col">WER</th><th scope="col">CER</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">CER is the same measure counted in letters. It shows whether a model hears the sounds right even when the spelling differs.</p>
+    </section>
+
+    <!-- About -->
+    <section data-view="about" aria-labelledby="h-about" hidden>
+      <h1 id="h-about">About this project</h1>
+      <p class="lede">A final-year data science project at Uganda Christian University on speech recognition for code-switched Luganda-English speech.</p>
+
+      <h2>What it is</h2>
+      <p>A diagnostic benchmark. We do not train a new model. We record consented speech in which people mix Luganda and English, write down what was said by following written annotation rules, run existing models over the recordings, and study where they fail.</p>
+
+      <h2>Words used on this site</h2>
+      <dl class="terms">
+        <dt>Code-switching</dt><dd>Changing between languages inside one conversation or sentence.</dd>
+        <dt>Switch point</dt><dd>The place in a sentence where the language changes.</dd>
+        <dt>Loanword</dt><dd>An English word that Luganda speakers use as an everyday Luganda word. Our rules separate these from true switches.</dd>
+        <dt>WER and CER</dt><dd>The share of words, or letters, that the model got wrong.</dd>
+      </dl>
+
+      <h2>Related work</h2>
+      <p>AfriSwitch (Ashungafac, Awobade and Olatunji, 2026, <a href="https://arxiv.org/abs/2608.26434" rel="noopener">arXiv:2608.26434</a>) is a benchmark of code-switched speech in 16 African languages. Its Luganda part is 1.21 hours and 362 clips. It tests other systems and reports word error rates. It does not break errors down by switch point or loanword, which is the gap this project looks at.</p>
+
+      <h2>Your audio</h2>
+      <p>On the Try it page, a recording is sent to the transcription service, used once and not saved. The Errors and Results pages use saved files and send nothing.</p>
+    </section>
   </main>
+
+  <footer class="wrap foot">
+    <p>Luganda-English Speech Check. Final-year project, Uganda Christian University.</p>
+  </footer>
 
   <script src="config.js"></script>
   <script type="module" src="app.js"></script>
+  <script type="module" src="showcase.js"></script>
 </body>
 </html>

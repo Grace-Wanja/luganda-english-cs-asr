@@ -73,7 +73,7 @@ def tone(tmp_path):
 def open_page(browser, url, **kw):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, permissions=["microphone"], **kw)
     page = ctx.new_page()
-    page.goto(url)
+    page.goto(url + "#/try")
     page.wait_for_function("document.getElementById('service').dataset.state === 'ready'", timeout=15000)
     return page
 
@@ -134,3 +134,47 @@ def test_unreachable_service_is_reported(browser, servers):
     page = ctx.new_page()
     page.goto(servers.split("?")[0] + "?api=http://127.0.0.1:1")
     page.wait_for_function("document.getElementById('service').textContent.includes('Waking up')", timeout=15000)
+
+
+def open_view(browser, servers, view, wait):
+    """Open a page that needs no service (no ?api=): the saved-results pages."""
+    page = browser.new_context(viewport={"width": 1100, "height": 800}).new_page()
+    page.goto(servers.split("?")[0] + f"#/{view}")
+    page.wait_for_selector(wait, timeout=10000)
+    return page
+
+
+def test_overview_marks_the_real_example(browser, servers):
+    page = open_view(browser, servers, "overview", "#hero-proof .w.wrong")
+    text = page.inner_text("#hero-proof")
+    assert "west nile press association" in text.lower()
+    assert page.locator("#hero-proof mark.en").count() >= 1  # the English words are highlighted
+    assert page.locator("#hero-proof .lines dt").count() == 3  # reference + two models
+
+
+def test_errors_page_filters_and_pages(browser, servers):
+    page = open_view(browser, servers, "errors", "#errors-list .clip")
+    assert page.locator("#errors-list .clip").count() == 20  # first page only
+    assert "of" in page.inner_text("#errors-count")
+    page.select_option("#errors-filter", "clean")
+    page.wait_for_function("document.getElementById('errors-count').textContent.includes('Showing')")
+    assert page.locator("#errors-list .w.wrong, #errors-list .w.missed, #errors-list .w.extra").count() == 0
+    page.select_option("#errors-filter", "any")
+    page.click("#errors-more")
+    assert page.locator("#errors-list .clip").count() == 40
+
+
+def test_results_page_shows_the_baselines(browser, servers):
+    page = open_view(browser, servers, "results", "#results-bars .row-bar")
+    text = page.inner_text("#results-bars")
+    assert "39.9%" in text and "20.9%" in text and "13.3%" in text
+    assert page.locator("#results-table tbody tr").count() == 3
+
+
+def test_navigation_switches_pages(browser, servers):
+    page = open_view(browser, servers, "overview", "#hero-proof")
+    page.click('nav a[data-nav="results"]')
+    assert page.is_visible("#h-results") and not page.is_visible("#h-overview")
+    assert page.get_attribute('nav a[data-nav="results"]', "aria-current") == "page"
+    page.goto(servers.split("?")[0] + "#/nonsense")  # an unknown address falls back to the overview
+    assert page.is_visible("#h-overview")

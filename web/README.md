@@ -28,3 +28,13 @@ One time: repository Settings > Pages > Source: GitHub Actions. Then Actions > p
 ## Tests
 
 `tests/test_web_page.py` drives the page in a real browser with a fake microphone. It is skipped unless Playwright is installed (`pip install playwright`, then `playwright install chromium`). To use a Chromium you already have, set `CHROMIUM_PATH` to its executable.
+
+## Pages
+
+The page has five views, switched by the address after `#`: Overview, Try it (`#/try`), Errors, Results and About. Overview, Errors and Results need no service. They read `data/showcase.json`, so a hosted copy always has something to show.
+
+To refresh that file after new results land in `results/`:
+
+    python scripts/build_showcase.py
+
+Words on the Errors page are shown the way they are scored (lower case, no punctuation), and the marks come from the same word alignment that WER counts.

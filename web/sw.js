@@ -1,7 +1,7 @@
 // Keeps the page shell available offline. Network first, so an update shows up as soon as you are online.
 // Calls to the transcription service are never cached or touched.
-const CACHE = "csasr-shell-v1";
-const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
+const CACHE = "csasr-shell-v2";
+const SHELL = ["./", "index.html", "style.css", "app.js", "showcase.js", "data/showcase.json", "config.js", "manifest.webmanifest",
                "icons/favicon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
