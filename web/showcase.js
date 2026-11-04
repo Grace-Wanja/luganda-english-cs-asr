@@ -1,0 +1,173 @@
+// Page routing and the pages that work without a server (Overview, Errors, Results).
+// They read web/data/showcase.json, built from the saved result files by scripts/build_showcase.py.
+
+const VIEWS = ["overview", "try", "errors", "results", "about"];
+const TITLES = { overview: "Overview", try: "Try it", errors: "Errors", results: "Results", about: "About" };
+const PAGE = 20;
+
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+const pct = (x) => `${(x * 100).toFixed(1)}%`;
+const pct2 = (x) => `${(x * 100).toFixed(2)}%`; // CER is small, so keep two decimals
+
+// ---------- routing ----------
+
+function route() {
+  const name = location.hash.replace(/^#\/?/, "").split("?")[0];
+  const view = VIEWS.includes(name) ? name : "overview";
+  for (const s of document.querySelectorAll("[data-view]")) s.hidden = s.dataset.view !== view;
+  for (const a of document.querySelectorAll("[data-nav]")) {
+    if (a.dataset.nav === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  document.title = view === "overview" ? "Luganda-English Speech Check" : `${TITLES[view]} | Luganda-English Speech Check`;
+  window.scrollTo(0, 0);
+  if (view === "try") window.dispatchEvent(new Event("resize")); // the waveform needs a width once it is visible
+}
+
+// ---------- marked transcripts ----------
+
+// Reference line: words that were wrong or missed are underlined; an optional phrase is highlighted.
+function refLine(ops, phrase) {
+  const words = [];
+  for (const op of ops) for (const w of op.r.split(" ").filter(Boolean)) words.push({ w, bad: op.t !== "=" });
+  let from = -1, to = -1;
+  if (phrase) {
+    const p = phrase.split(" ");
+    for (let i = 0; i + p.length <= words.length; i++) {
+      if (p.every((w, k) => words[i + k].w === w)) { from = i; to = i + p.length; break; }
+    }
+  }
+  const out = el("dd");
+  words.forEach((x, i) => {
+    let node = el("span", x.bad ? "w ref-miss" : "", x.w);
+    if (i >= from && i < to) { const m = el("mark", "en"); m.append(node); node = m; }
+    out.append(node, " ");
+  });
+  return out;
+}
+
+// Model line: wrong words get a squiggle, missed words a dashed ghost, extra words a strike-through.
+function hypLine(ops, err) {
+  const out = el("dd");
+  for (const op of ops) {
+    if (op.t === "=") out.append(op.h, " ");
+    else if (op.t === "s") { const s = el("span", "w wrong", op.h); s.title = `Reference: ${op.r}`; out.append(s, " "); }
+    else if (op.t === "i") { const s = el("span", "w extra", op.h); s.title = "Not in the reference"; out.append(s, " "); }
+    else { const s = el("span", "w missed", op.r); s.title = "Left out by the model"; out.append(s, " "); }
+  }
+  const score = el("span", "score", err === 0 ? "all words right" : `${pct(err)} wrong`);
+  out.append(score);
+  return out;
+}
+
+function proofLines(clip, phrase) {
+  const dl = el("dl", "lines");
+  dl.append(el("dt", "", "Reference"), refLine(clip.mms.ops, phrase));
+  dl.append(el("dt", "", "MMS-1B-All"), hypLine(clip.mms.ops, clip.mms.err));
+  dl.append(el("dt", "", "Sunbird Whisper"), hypLine(clip.whisper.ops, clip.whisper.err));
+  return dl;
+}
+
+// ---------- pages ----------
+
+function renderHero(data) {
+  const box = $("hero-proof");
+  const clip = data.clips.find((c) => c.id === data.featured.id);
+  if (!clip) { box.replaceChildren(el("p", "proof-loading", "The example clip is not in the saved data.")); return; }
+  const cap = el("figcaption");
+  cap.append(`A real clip from the SALT test set (speaker ${clip.speaker}). The highlighted words are English. ${data.featured.note} `);
+  const more = el("a", "", "See more errors");
+  more.href = "#/errors";
+  cap.append(more, ".");
+  box.replaceChildren(proofLines(clip, data.featured.english), cap);
+}
+
+function wrongKinds(c) { return { mms: c.mms.err > 0, whisper: c.whisper.err > 0 }; }
+const FILTERS = {
+  any: (k) => k.mms || k.whisper,
+  all: () => true,
+  mms: (k) => k.mms,
+  whisper: (k) => k.whisper,
+  "mms-only": (k) => k.mms && !k.whisper,
+  "whisper-only": (k) => k.whisper && !k.mms,
+  clean: (k) => !k.mms && !k.whisper,
+};
+
+function setupErrors(data) {
+  let shown = PAGE, matches = [];
+  const list = $("errors-list"), more = $("errors-more"), count = $("errors-count");
+
+  function refresh(reset) {
+    if (reset) shown = PAGE;
+    matches = data.clips.filter((c) => FILTERS[$("errors-filter").value](wrongKinds(c)));
+    if ($("errors-sort").value === "worst") {
+      matches.sort((a, b) => (b.mms.err + b.whisper.err) - (a.mms.err + a.whisper.err) || a.id - b.id);
+    } else {
+      matches.sort((a, b) => a.id - b.id || a.speaker - b.speaker);
+    }
+    const slice = matches.slice(0, shown);
+    list.replaceChildren(...slice.map((c) => {
+      const art = el("article", "clip");
+      art.append(el("h3", "", `Clip ${c.id}, speaker ${c.speaker}`), proofLines(c));
+      return art;
+    }));
+    count.textContent = matches.length
+      ? `Showing ${slice.length} of ${matches.length} clips.`
+      : "No clips match this filter.";
+    more.hidden = slice.length >= matches.length;
+  }
+  $("errors-filter").addEventListener("change", () => refresh(true));
+  $("errors-sort").addEventListener("change", () => refresh(true));
+  more.addEventListener("click", () => { shown += PAGE; refresh(false); });
+  refresh(true);
+}
+
+function setupResults(data) {
+  const max = Math.max(...data.runs.map((r) => r.wer)) * 1.15;
+  const bars = $("results-bars");
+  bars.replaceChildren(...data.runs.map((r, i) => {
+    const row = el("div", "row-bar");
+    const label = el("div", "label");
+    label.append(el("strong", "", r.model), el("span", "", `${r.dataset}, ${r.clips} clips`));
+    const track = el("div", "track");
+    const fill = el("div", i === 2 ? "fill alt" : "fill");
+    fill.style.width = `${(r.wer / max) * 100}%`;
+    const value = el("span", "value", pct(r.wer));
+    track.append(fill, value);
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", `${r.model} on ${r.dataset}: ${pct(r.wer)} of words wrong`);
+    row.append(label, track);
+    return row;
+  }));
+  const wrong = (key) => data.clips.filter((c) => c[key].err > 0).length;
+  $("results-clips").textContent =
+    `On the ${data.clips.length} SALT clips, at least one word is wrong in ${wrong("mms")} clips for MMS and ${wrong("whisper")} for Sunbird Whisper.`;
+  $("results-table").tBodies[0].replaceChildren(...data.runs.map((r) => {
+    const tr = el("tr");
+    for (const v of [r.model, r.dataset, r.clips, r.words.toLocaleString("en"), pct(r.wer), pct2(r.cer)]) tr.append(el("td", "", String(v)));
+    return tr;
+  }));
+}
+
+async function loadData() {
+  try {
+    const res = await fetch("data/showcase.json");
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    renderHero(data); setupErrors(data); setupResults(data);
+  } catch (_) {
+    const msg = "The saved results could not be loaded. Check your connection and reload the page.";
+    $("hero-proof").replaceChildren(el("p", "proof-loading", msg));
+    $("errors-list").replaceChildren(el("p", "error", msg));
+    $("results-bars").replaceChildren(el("p", "error", msg));
+  }
+}
+
+window.addEventListener("hashchange", route);
+route();
+loadData();
