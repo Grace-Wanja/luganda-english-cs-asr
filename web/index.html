@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Luganda-English Speech Check</title>
   <meta name="description" content="Where do speech recognition models go wrong when Luganda and English mix in one sentence? Saved results, error examples and a live recorder.">
-  <meta name="theme-color" content="#f8f0e1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1f1608" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf8f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1a15" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -38,36 +38,36 @@
     <section data-view="overview" aria-labelledby="h-overview">
       <header class="band hero"><div class="wrap hero-in">
         <div>
-          <p class="kicker light">Final-year project, speech and language</p>
-          <h1 id="h-overview" class="hero-title">Where does speech recognition lose the thread when Luganda and English mix?</h1>
-          <p class="lede">Two open models listen to the same recordings. We mark every word they get wrong and look for a pattern.</p>
+          <p class="kicker light">Luganda and English speech check</p>
+          <h1 id="h-overview" class="hero-title">See where speech recognition fails when Luganda and English mix.</h1>
+          <p class="lede">Two speech models listen to the same clips. We check every word they write and show you, word by word, what went wrong.</p>
           <p class="actions-row">
-            <a class="button" href="#ch-example" data-scroll>Start the tour</a>
-            <a class="button ghost" href="#/try">Try a recording</a>
+            <a class="button" href="#ch-example" data-scroll>Take the tour</a>
+            <a class="button ghost" href="#/try">Try your voice</a>
           </p>
           <ol class="hero-steps" aria-label="The tour in four steps">
-            <li><b>1</b> See one sentence</li>
-            <li><b>2</b> How we test</li>
-            <li><b>3</b> What we found</li>
-            <li><b>4</b> What is next</li>
+            <li><b>1</b> The problem</li>
+            <li><b>2</b> The method</li>
+            <li><b>3</b> The result</li>
+            <li><b>4</b> The roadmap</li>
           </ol>
         </div>
         <div id="hero-art" class="hero-art" aria-hidden="true"></div>
       </div></header>
 
       <nav class="dots" aria-label="Chapters of this page">
-        <a href="#ch-example" data-scroll data-dot="ch-example"><span>1 The sentence</span></a>
-        <a href="#ch-how" data-scroll data-dot="ch-how"><span>2 How we test</span></a>
-        <a href="#ch-found" data-scroll data-dot="ch-found"><span>3 What we found</span></a>
-        <a href="#ch-next" data-scroll data-dot="ch-next"><span>4 What is next</span></a>
+        <a href="#ch-example" data-scroll data-dot="ch-example"><span>1 The problem</span></a>
+        <a href="#ch-how" data-scroll data-dot="ch-how"><span>2 The method</span></a>
+        <a href="#ch-found" data-scroll data-dot="ch-found"><span>3 The result</span></a>
+        <a href="#ch-next" data-scroll data-dot="ch-next"><span>4 The roadmap</span></a>
       </nav>
 
       <div class="wrap body tour">
 
         <section class="chapter" id="ch-example" aria-labelledby="h-example">
-          <p class="kicker"><span class="num">01</span> The sentence</p>
-          <h2 id="h-example">One sentence, three versions</h2>
-          <p class="chapter-lede">The top line is what the speaker said. The other two are what each model wrote. They look close. Press the button to see where they are not.</p>
+          <p class="kicker"><span class="num">01</span> The problem</p>
+          <h2 id="h-example">The same sentence, written three ways</h2>
+          <p class="chapter-lede">The top line is what the speaker said. The other two lines are what each model wrote. They look alike at a glance. Press the button to see exactly where they differ.</p>
           <figure class="proof" id="hero-proof" data-marks="off" aria-label="A transcript with the wrong words marked">
             <p class="proof-loading">Loading a real example...</p>
           </figure>
@@ -83,52 +83,52 @@
         </section>
 
         <section class="chapter" id="ch-how" aria-labelledby="h-how">
-          <p class="kicker"><span class="num">02</span> How we test</p>
-          <h2 id="h-how">Three steps, the same every time</h2>
+          <p class="kicker"><span class="num">02</span> The method</p>
+          <h2 id="h-how">How the check works, in three steps</h2>
           <div class="tabs" role="tablist" aria-label="How the test works">
-            <button role="tab" id="tab-listen" aria-controls="panel-listen" aria-selected="true" type="button"><b>1</b> Listen</button>
+            <button role="tab" id="tab-listen" aria-controls="panel-listen" aria-selected="true" type="button"><b>1</b> Collect</button>
             <button role="tab" id="tab-hear" aria-controls="panel-hear" aria-selected="false" tabindex="-1" type="button"><b>2</b> Transcribe</button>
             <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" type="button"><b>3</b> Compare</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-listen" aria-labelledby="tab-listen">
-            <h3>A fixed set of recordings</h3>
-            <p>Each clip has a reference text that a person wrote. Today the clips are 99 sentences from the SALT Luganda test set, which are not code-switched. They are the baseline. Next, we record people who mix Luganda and English, with their consent, and write the reference by following written rules.</p>
-            <button class="plain" type="button" data-tab-next="hear">Next: the models</button>
+            <h3>Collect: recordings with a known answer</h3>
+            <p>Every clip comes with the correct text, written by a person. Today the check uses 99 Luganda sentences from the SALT test set. They do not mix languages, so they are the starting point. Next we record people who mix Luganda and English, with their consent.</p>
+            <button class="plain" type="button" data-tab-next="hear">Next: transcribe</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-hear" aria-labelledby="tab-hear" hidden>
-            <h3>Two open models, used as they are</h3>
-            <p>MMS-1B-All (Meta) and Sunbird Whisper large-v3 (Sunbird AI) write a transcript for every clip. We do not train anything. The question is how well models that exist already cope.</p>
-            <button class="plain" type="button" data-tab-next="compare">Next: the comparison</button>
+            <h3>Transcribe: two open models, no extra training</h3>
+            <p>MMS-1B-All (Meta) and Sunbird Whisper large-v3 (Sunbird AI) each write a transcript of every clip. We use them exactly as they are, so the result shows how well models that already exist cope.</p>
+            <button class="plain" type="button" data-tab-next="compare">Next: compare</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
-            <h3>Word by word, then in groups</h3>
-            <p>Each model word is lined up with the reference and marked wrong, missed or extra. Then we group the mistakes: by where the speaker switches language, by language, and by loanword or true switch. This grouping is the gap the project looks at.</p>
-            <a class="plain-link" href="#/errors">Browse the marked clips</a>
+            <h3>Compare: every word checked, every mistake sorted</h3>
+            <p>Each word is lined up with the correct text and marked wrong, missed or extra. Then the mistakes are sorted: where the speaker switches language, which language the word is in, and whether it is a loanword or a true switch.</p>
+            <a class="plain-link" href="#/errors">See the marked clips</a>
           </div>
         </section>
 
         <section class="chapter" id="ch-found" aria-labelledby="h-found">
-          <p class="kicker"><span class="num">03</span> What we found so far</p>
-          <h2 id="h-found">The baseline, in three numbers</h2>
+          <p class="kicker"><span class="num">03</span> The result</p>
+          <h2 id="h-found">How often the models get words wrong today</h2>
           <dl id="glance" class="glance" aria-label="At a glance"></dl>
-          <p class="chapter-lede">These test sets are not code-switched, so this is the "before" picture. Sunbird Whisper was trained on SALT, so its lower score here is expected and says little about mixed speech.</p>
-          <p class="actions-row"><a class="button" href="#/results">See all the results</a></p>
+          <p class="chapter-lede">These clips are not mixed-language, so this is the starting point, not the answer. Sunbird Whisper was trained on this data, so its lower score is expected and tells us little about mixed speech.</p>
+          <p class="actions-row"><a class="button" href="#/results">See every result</a></p>
         </section>
 
         <section class="chapter" id="ch-next" aria-labelledby="h-next">
-          <p class="kicker"><span class="num">04</span> What is next</p>
-          <h2 id="h-next">From baseline to the real question</h2>
+          <p class="kicker"><span class="num">04</span> The roadmap</p>
+          <h2 id="h-next">What is done and what comes next</h2>
           <ol class="timeline">
-            <li class="done"><span class="chip">Done</span><div><strong>Baseline on two Luganda test sets</strong><p>MMS-1B-All and Sunbird Whisper, scored word by word.</p></div></li>
-            <li class="done"><span class="chip">Done</span><div><strong>This site, with a live recorder</strong><p>Saved results work anywhere. Live transcription needs a server.</p></div></li>
-            <li class="doing"><span class="chip">In progress</span><div><strong>Annotation rules</strong><p>Written rules that separate a loanword from a true switch.</p></div></li>
-            <li class="next"><span class="chip">Next</span><div><strong>Our own recordings</strong><p>About one hour of consented mixed speech, from 8 to 10 speakers.</p></div></li>
-            <li class="later"><span class="chip">Later</span><div><strong>Error analysis on mixed speech</strong><p>By switch point, by language and by loanword.</p></div></li>
-            <li class="later"><span class="chip">Later</span><div><strong>Language setting test</strong><p>Does telling the model Luganda, English or auto-detect change the result?</p></div></li>
+            <li class="done"><span class="chip">Done</span><div><strong>Baseline scores</strong><p>Both models scored word by word on two Luganda test sets.</p></div></li>
+            <li class="done"><span class="chip">Done</span><div><strong>This site</strong><p>Saved results and marked clips work anywhere. Live recording needs a connected server.</p></div></li>
+            <li class="doing"><span class="chip">In progress</span><div><strong>Labelling rules</strong><p>Written rules that tell a loanword from a true switch.</p></div></li>
+            <li class="next"><span class="chip">Next</span><div><strong>Mixed-language recordings</strong><p>About one hour of consented speech from 8 to 10 speakers.</p></div></li>
+            <li class="later"><span class="chip">Later</span><div><strong>Mistake analysis</strong><p>Sorted by switch point, by language and by loanword.</p></div></li>
+            <li class="later"><span class="chip">Later</span><div><strong>Language setting test</strong><p>Does choosing Luganda, English or auto-detect change the result?</p></div></li>
           </ol>
           <div class="cta">
-            <div><h3>Hear it for yourself</h3><p>Record a sentence that mixes both languages and see what each model writes.</p></div>
-            <a class="button" href="#/try">Try a recording</a>
+            <div><h3>Try it with your own voice</h3><p>Say a sentence that mixes both languages and see what each model writes.</p></div>
+            <a class="button" href="#/try">Try your voice</a>
           </div>
         </section>
       </div>
@@ -137,14 +137,14 @@
     <!-- Try it -->
     <section data-view="try" aria-labelledby="h-try" hidden>
       <header class="band"><div class="wrap">
-        <h1 id="h-try">Try a recording</h1>
-        <p class="lede">Say a sentence that mixes Luganda and English, then see what each model hears.</p>
+        <h1 id="h-try">Try it with your voice</h1>
+        <p class="lede">Say a sentence that mixes Luganda and English. Each model writes what it heard.</p>
       </div></header>
       <div class="wrap body">
       <ol class="steps" aria-label="How to use this page">
-        <li><b>1</b> Pick a language and model</li>
-        <li><b>2</b> Record or upload</li>
-        <li><b>3</b> Read what each model heard</li>
+        <li><b>1</b> Choose a language and model</li>
+        <li><b>2</b> Record or upload a clip</li>
+        <li><b>3</b> Read what it heard</li>
       </ol>
       <p id="service" class="service" role="status" aria-live="polite" data-state="checking">Checking the transcription service</p>
 
@@ -216,7 +216,7 @@
         </div>
       </div>
 
-      <a class="next-card" href="#/about"><span class="next-label">Next</span><strong>About this project</strong><span>What it is, the words used here, and the credits.</span></a>
+      <a class="next-card" href="#/about"><span class="next-label">Next</span><strong>About</strong><span>What it is, the words used here, and the credits.</span></a>
       </div>
     </section>
 
@@ -224,7 +224,7 @@
     <section data-view="errors" aria-labelledby="h-errors" hidden>
       <header class="band"><div class="wrap">
         <h1 id="h-errors">Where the errors fall</h1>
-        <p class="lede">The same 99 Luganda clips, read by both models. Each word is compared with the reference text.</p>
+        <p class="lede">The same 99 Luganda clips, written by both models. Every word is checked against the correct text.</p>
       </div></header>
       <div class="wrap body">
 
@@ -257,15 +257,15 @@
       <div id="errors-list"></div>
       <p><button id="errors-more" class="plain" type="button" hidden>Show more clips</button></p>
 
-      <a class="next-card" href="#/try"><span class="next-label">Next</span><strong>Try a recording</strong><span>Say a sentence and see what each model hears.</span></a>
+      <a class="next-card" href="#/try"><span class="next-label">Next</span><strong>Try your voice</strong><span>Say a sentence and see what each model writes.</span></a>
       </div>
     </section>
 
     <!-- Results -->
     <section data-view="results" aria-labelledby="h-results" hidden>
       <header class="band"><div class="wrap">
-        <h1 id="h-results">Baseline results</h1>
-        <p class="lede">Word error rate (WER) is the share of reference words that were wrong, missed or added. Lower is better.</p>
+        <h1 id="h-results">How often the models are wrong</h1>
+        <p class="lede">Word error rate (WER) is the share of words that were wrong, missed or added. Lower is better.</p>
       </div></header>
       <div class="wrap body">
       <div id="results-bars" class="ledger panel"></div>
@@ -278,7 +278,7 @@
         <li>Neither set is code-switched. This is the "before" picture.</li>
       </ul>
 
-      <h2>What our recordings will add</h2>
+      <h2>What comes next</h2>
       <ul class="ruled pending">
         <li><span>Errors at the point where the speaker switches language</span><em>waiting for recordings</em></li>
         <li><span>English words compared with Luganda words</span><em>waiting for recordings</em></li>
@@ -287,7 +287,7 @@
       </ul>
 
       <h2>The numbers</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Results table, scrolls sideways on small screens">
         <table id="results-table">
           <thead><tr><th scope="col">Model</th><th scope="col">Test set</th><th scope="col">Clips</th><th scope="col">Words</th><th scope="col">WER</th><th scope="col">CER</th></tr></thead>
           <tbody></tbody>
@@ -295,15 +295,15 @@
       </div>
       <p class="note">CER is the same measure counted in letters. It shows whether a model hears the sounds right even when the spelling differs.</p>
 
-      <a class="next-card" href="#/errors"><span class="next-label">Next</span><strong>See where the mistakes fall</strong><span>The same clips, with every wrong word marked.</span></a>
+      <a class="next-card" href="#/errors"><span class="next-label">Next</span><strong>See the mistakes</strong><span>The same clips, with every wrong word marked.</span></a>
       </div>
     </section>
 
     <!-- About -->
     <section data-view="about" aria-labelledby="h-about" hidden>
       <header class="band"><div class="wrap">
-        <h1 id="h-about">About this project</h1>
-        <p class="lede">A final-year data science project at Uganda Christian University on speech recognition for code-switched Luganda-English speech.</p>
+        <h1 id="h-about">About</h1>
+        <p class="lede">What this tool does, the words it uses, and where its data comes from.</p>
       </div></header>
       <div class="wrap body">
 
@@ -335,7 +335,7 @@
   <footer class="foot">
     <div class="wrap">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="10" y="26" width="7" height="12" rx="3.5"/><rect x="21" y="16" width="7" height="32" rx="3.5"/><rect x="32" y="8" width="7" height="48" rx="3.5"/><rect x="43" y="19" width="7" height="26" rx="3.5"/><rect x="54" y="27" width="5" height="10" rx="2.5"/></g></svg>
-      <p>Luganda-English Speech Check. Final-year project, Uganda Christian University.</p>
+      <p>Luganda-English Speech Check. Data credits and licences are on the <a href="#/about">About</a> page.</p>
     </div>
   </footer>
 
