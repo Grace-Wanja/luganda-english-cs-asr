@@ -202,6 +202,17 @@
             <p id="error" class="error" role="alert" hidden></p>
           </section>
 
+          <section id="check" class="check" aria-labelledby="h-check" hidden>
+            <h2 id="h-check">What did you actually say?</h2>
+            <p class="note">Type your sentence as you said it. We mark every word each model got wrong, missed or added. Your sentence stays in this page and is not sent anywhere.</p>
+            <form id="check-form">
+              <label for="check-text">Your sentence</label>
+              <textarea id="check-text" rows="2" placeholder="Hello, gyebale ko" autocomplete="off" spellcheck="false"></textarea>
+              <button type="submit" class="button">Mark the mistakes</button>
+            </form>
+            <div id="check-out" aria-live="polite"></div>
+          </section>
+
           <details class="connection">
             <summary>Connection</summary>
             <form id="connection-form">

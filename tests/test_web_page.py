@@ -233,3 +233,28 @@ def test_slow_first_clip_explains_the_wait(browser, servers, tone):
     page.wait_for_function("document.querySelector('.transcript.pending')?.textContent.includes('first clip')", timeout=5000)
     page.wait_for_selector(".transcript:not(.pending)", timeout=20000)
     assert "fake transcript" in page.inner_text(".transcript")
+
+
+def test_check_box_marks_a_wrong_word(browser, servers, tone):
+    page = open_page(browser, servers)
+    assert not page.is_visible("#check")  # nothing to check until a transcript exists
+    page.set_input_files("#file", str(tone))
+    page.wait_for_selector(".transcript:not(.pending)", timeout=20000)
+    page.wait_for_selector("#check", state="visible")
+    # the fake backend writes "[fake transcript, 3.0 s, lug]": six words once punctuation is gone
+    page.fill("#check-text", "Fake transcript 3.0 s zzz")
+    page.click("#check-form button")
+    page.wait_for_selector("#check-out .lines")
+    assert page.locator("#check-out .w.wrong").count() >= 1
+    assert "16.7% wrong" in page.inner_text("#check-out")  # 1 of 6 words
+
+
+def test_check_box_all_right_has_no_marks(browser, servers, tone):
+    page = open_page(browser, servers)
+    page.set_input_files("#file", str(tone))
+    page.wait_for_selector("#check", state="visible", timeout=20000)
+    page.fill("#check-text", "fake transcript 3 0 s lug")
+    page.click("#check-form button")
+    page.wait_for_selector("#check-out .lines")
+    assert "all words right" in page.inner_text("#check-out")
+    assert page.locator("#check-out .lines .w.wrong, #check-out .lines .w.missed, #check-out .lines .w.extra").count() == 0
