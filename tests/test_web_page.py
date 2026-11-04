@@ -179,3 +179,21 @@ def test_navigation_switches_pages(browser, servers):
     assert page.get_attribute('nav a[data-nav="results"]', "aria-current") == "page"
     page.goto(servers.split("?")[0] + "#/nonsense")  # an unknown address falls back to the overview
     page.wait_for_selector("#h-overview", state="visible")
+
+
+def test_slow_first_clip_explains_the_wait(browser, servers, tone):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    ctx.add_init_script("window.__csasrSlowMs = 300")
+    page = ctx.new_page()
+
+    def slow(route):
+        page.wait_for_timeout(1500)  # stands in for a model download
+        route.continue_()
+
+    page.route("**/transcribe", slow)
+    page.goto(servers + "#/try")
+    page.wait_for_function("document.getElementById('service').dataset.state === 'ready'", timeout=15000)
+    page.set_input_files("#file", str(tone))
+    page.wait_for_function("document.querySelector('.transcript.pending')?.textContent.includes('first clip')", timeout=5000)
+    page.wait_for_selector(".transcript:not(.pending)", timeout=20000)
+    assert "fake transcript" in page.inner_text(".transcript")

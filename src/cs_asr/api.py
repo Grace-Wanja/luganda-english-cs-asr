@@ -78,6 +78,8 @@ class Registry:
         with self._load_lock:
             if key not in self._models:
                 self._models[key] = FakeTranscriber() if self.fake else load_transcriber(key)
+                device = getattr(self._models[key], "device", "none")
+                logging.getLogger("uvicorn.error").info("Loaded %s on %s", key, device)  # shows whether the GPU is used
             return self._models[key]
 
     def transcribe(self, key: str, wave_16k: np.ndarray, language: str) -> str:
