@@ -93,14 +93,20 @@ function drawHeroArt() {
   if (!box) return;
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 480 176");
+  svg.setAttribute("viewBox", "0 0 480 240");
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  for (const r of [46, 86, 126, 166, 206]) { // soft rings, like sound spreading out
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", "240"); c.setAttribute("cy", "120"); c.setAttribute("r", String(r));
+    svg.append(c);
+  }
   for (let i = 0; i < 40; i++) {
     const h = 14 + Math.abs(Math.sin(i * 0.52) * 78 + Math.sin(i * 1.31) * 46 + Math.cos(i * 0.17) * 20);
     const r = document.createElementNS(ns, "rect");
     r.setAttribute("x", String(4 + i * 12)); r.setAttribute("width", "6"); r.setAttribute("rx", "3");
-    r.setAttribute("y", String(88 - h / 2)); r.setAttribute("height", String(h));
-    if (i >= 22 && i <= 25) r.setAttribute("class", "hi"); // a short stretch stands for the switch
+    r.setAttribute("y", String(120 - h / 2)); r.setAttribute("height", String(h));
+    r.setAttribute("style", `--i:${i}`);
+    if (i >= 22 && i <= 25) r.setAttribute("class", i % 2 ? "hi" : "gold"); // a short stretch stands for the switch
     svg.append(r);
   }
   box.replaceChildren(svg);
