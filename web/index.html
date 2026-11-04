@@ -17,7 +17,10 @@
 
   <header class="bar">
     <div class="wrap bar-in">
-      <a class="brand" href="#/overview">Luganda-English Speech Check</a>
+      <a class="brand" href="#/overview">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="10" y="26" width="7" height="12" rx="3.5"/><rect x="21" y="16" width="7" height="32" rx="3.5"/><rect x="32" y="8" width="7" height="48" rx="3.5"/><rect x="43" y="19" width="7" height="26" rx="3.5"/><rect x="54" y="27" width="5" height="10" rx="2.5"/></g></svg>
+        <span>Luganda-English Speech Check</span>
+      </a>
       <nav aria-label="Pages">
         <a href="#/overview" data-nav="overview">Overview</a>
         <a href="#/try" data-nav="try">Try it</a>
@@ -28,16 +31,28 @@
     </div>
   </header>
 
-  <main id="main" class="wrap" tabindex="-1">
+  <main id="main" tabindex="-1">
 
     <!-- Overview -->
     <section data-view="overview" aria-labelledby="h-overview">
-      <h1 id="h-overview" class="hero-title">Where does speech recognition lose the thread when Luganda and English mix?</h1>
-      <p class="lede">Two open models listen to the same recordings. We mark every word they get wrong and look for a pattern.</p>
+      <header class="band hero"><div class="wrap hero-in">
+        <div>
+          <h1 id="h-overview" class="hero-title">Where does speech recognition lose the thread when Luganda and English mix?</h1>
+          <p class="lede">Two open models listen to the same recordings. We mark every word they get wrong and look for a pattern.</p>
+          <p class="actions-row">
+            <a class="button" href="#/errors">Browse the errors</a>
+            <a class="button ghost" href="#/try">Try a recording</a>
+          </p>
+        </div>
+        <div id="hero-art" class="hero-art" aria-hidden="true"></div>
+      </div></header>
+      <div class="wrap body">
 
       <figure class="proof" id="hero-proof" aria-label="A transcript with the wrong words marked">
         <p class="proof-loading">Loading a real example...</p>
       </figure>
+
+      <dl id="glance" class="glance" aria-label="At a glance"></dl>
 
       <div class="split">
         <div>
@@ -51,18 +66,18 @@
         <div>
           <h2>Where we are</h2>
           <p>The numbers on this site come from two Luganda test sets that are not code-switched. They are the baseline. Our own recordings of mixed speech, with written rules for what counts as a switch, will be added next.</p>
-          <p class="actions-row">
-            <a class="button" href="#/errors">Browse the errors</a>
-            <a class="button quiet" href="#/try">Try a recording</a>
-          </p>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- Try it -->
     <section data-view="try" aria-labelledby="h-try" hidden>
-      <h1 id="h-try">Try a recording</h1>
-      <p class="lede">Say a sentence that mixes Luganda and English, then see what each model hears.</p>
+      <header class="band"><div class="wrap">
+        <h1 id="h-try">Try a recording</h1>
+        <p class="lede">Say a sentence that mixes Luganda and English, then see what each model hears.</p>
+      </div></header>
+      <div class="wrap body">
       <p id="service" class="service" role="status" aria-live="polite" data-state="checking">Checking the transcription service</p>
 
       <div id="test-mode" class="notice" hidden>
@@ -70,7 +85,7 @@
       </div>
 
       <div class="try-grid">
-        <div>
+        <div class="panel">
           <section class="stage" aria-label="Recorder">
             <div class="wave">
               <canvas id="wave" height="104" role="img" aria-label="Waveform of your recording. Nothing recorded yet."></canvas>
@@ -112,7 +127,7 @@
           </section>
         </div>
 
-        <div>
+        <div class="panel">
           <section class="results" aria-label="Transcripts" aria-live="polite">
             <p id="empty" class="empty">Your transcript will appear here. Record a sentence or upload a file to start.</p>
             <div id="result-list"></div>
@@ -132,12 +147,16 @@
           </details>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- Errors -->
     <section data-view="errors" aria-labelledby="h-errors" hidden>
-      <h1 id="h-errors">Where the errors fall</h1>
-      <p class="lede">The same 99 Luganda clips, read by both models. Each word is compared with the reference text.</p>
+      <header class="band"><div class="wrap">
+        <h1 id="h-errors">Where the errors fall</h1>
+        <p class="lede">The same 99 Luganda clips, read by both models. Each word is compared with the reference text.</p>
+      </div></header>
+      <div class="wrap body">
 
       <ul class="legend" aria-label="How to read the marks">
         <li><span class="w wrong">wrong</span> a word that was heard differently</li>
@@ -165,13 +184,17 @@
       <p id="errors-count" class="note" role="status"></p>
       <div id="errors-list"></div>
       <p><button id="errors-more" class="plain" type="button" hidden>Show more clips</button></p>
+      </div>
     </section>
 
     <!-- Results -->
     <section data-view="results" aria-labelledby="h-results" hidden>
-      <h1 id="h-results">Baseline results</h1>
-      <p class="lede">Word error rate (WER) is the share of reference words that were wrong, missed or added. Lower is better.</p>
-      <div id="results-bars" class="ledger"></div>
+      <header class="band"><div class="wrap">
+        <h1 id="h-results">Baseline results</h1>
+        <p class="lede">Word error rate (WER) is the share of reference words that were wrong, missed or added. Lower is better.</p>
+      </div></header>
+      <div class="wrap body">
+      <div id="results-bars" class="ledger panel"></div>
       <p id="results-clips" class="note"></p>
 
       <h2>How to read these numbers</h2>
@@ -197,12 +220,16 @@
         </table>
       </div>
       <p class="note">CER is the same measure counted in letters. It shows whether a model hears the sounds right even when the spelling differs.</p>
+      </div>
     </section>
 
     <!-- About -->
     <section data-view="about" aria-labelledby="h-about" hidden>
-      <h1 id="h-about">About this project</h1>
-      <p class="lede">A final-year data science project at Uganda Christian University on speech recognition for code-switched Luganda-English speech.</p>
+      <header class="band"><div class="wrap">
+        <h1 id="h-about">About this project</h1>
+        <p class="lede">A final-year data science project at Uganda Christian University on speech recognition for code-switched Luganda-English speech.</p>
+      </div></header>
+      <div class="wrap body">
 
       <h2>What it is</h2>
       <p>A diagnostic benchmark. We do not train a new model. We record consented speech in which people mix Luganda and English, write down what was said by following written annotation rules, run existing models over the recordings, and study where they fail.</p>
@@ -220,6 +247,7 @@
 
       <h2>Your audio</h2>
       <p>On the Try it page, a recording is sent to the transcription service, used once and not saved. The Errors and Results pages use saved files and send nothing.</p>
+      </div>
     </section>
   </main>
 

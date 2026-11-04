@@ -87,6 +87,40 @@ function renderHero(data) {
   box.replaceChildren(proofLines(clip, data.featured.english), cap);
 }
 
+// A row of bars, drawn once, that suggests a recording. Purely decorative.
+function drawHeroArt() {
+  const box = $("hero-art");
+  if (!box) return;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 480 176");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  for (let i = 0; i < 40; i++) {
+    const h = 14 + Math.abs(Math.sin(i * 0.52) * 78 + Math.sin(i * 1.31) * 46 + Math.cos(i * 0.17) * 20);
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", String(4 + i * 12)); r.setAttribute("width", "6"); r.setAttribute("rx", "3");
+    r.setAttribute("y", String(88 - h / 2)); r.setAttribute("height", String(h));
+    if (i >= 22 && i <= 25) r.setAttribute("class", "hi"); // a short stretch stands for the switch
+    svg.append(r);
+  }
+  box.replaceChildren(svg);
+}
+
+function renderGlance(data) {
+  const byKey = Object.fromEntries(data.runs.map((r) => [r.key, r]));
+  const words = byKey.mms_salt.words;
+  const items = [
+    [pct(byKey.mms_salt.wer), "MMS words wrong on SALT"],
+    [pct(byKey.whisper_salt.wer), "Sunbird Whisper words wrong on SALT"],
+    [words.toLocaleString("en"), `words in ${data.clips.length} clips, compared one by one`],
+  ];
+  $("glance").replaceChildren(...items.map(([fig, label]) => {
+    const d = el("div", "fig");
+    d.append(el("dt", "", label), el("dd", "", fig));
+    return d;
+  }));
+}
+
 function wrongKinds(c) { return { mms: c.mms.err > 0, whisper: c.whisper.err > 0 }; }
 const FILTERS = {
   any: (k) => k.mms || k.whisper,
@@ -159,7 +193,7 @@ async function loadData() {
     const res = await fetch("data/showcase.json");
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
-    renderHero(data); setupErrors(data); setupResults(data);
+    renderHero(data); renderGlance(data); setupErrors(data); setupResults(data);
   } catch (_) {
     const msg = "The saved results could not be loaded. Check your connection and reload the page.";
     $("hero-proof").replaceChildren(el("p", "proof-loading", msg));
@@ -168,6 +202,7 @@ async function loadData() {
   }
 }
 
+drawHeroArt();
 window.addEventListener("hashchange", route);
 route();
 loadData();
