@@ -40,13 +40,15 @@ The `Dockerfile` has not been built yet. Build and run it once locally (`docker 
 
 Use this if Plan A is too slow or down. The GPU is free but the address changes every time and the session ends when Colab disconnects.
 
+**Ready-made:** open `notebooks/02_serve_api.ipynb` in Colab and run its cells in order. It does steps 1 to 5 below and prints the address. The manual steps are kept for reference.
+
 1. Open a Colab notebook with a GPU, then File > Save a copy in Drive.
 2. `pip install "cs-asr[api,models] @ git+https://github.com/Grace-Wanja/luganda-english-cs-asr"` (the repository is private, so use a token or clone it first and install with `pip install ".[api,models]"`).
 3. Set `HF_TOKEN` and `CS_ASR_PRELOAD=mms`, then start `uvicorn cs_asr.api:app --port 7860` in the background.
 4. Expose port 7860 with a tunnel tool (for example a Cloudflare quick tunnel) and copy the public address it prints.
 5. Open the web page with `?api=<that address>`, or paste it under Connection.
 
-None of this has been run.
+The notebook has not been run on Colab yet. Cloudflare quick tunnels give up on a single request after about 100 seconds, so the notebook loads the models before opening the tunnel.
 
 ## Plan C: no live service
 
