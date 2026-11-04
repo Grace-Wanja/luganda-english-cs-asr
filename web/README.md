@@ -33,6 +33,8 @@ One time: repository Settings > Pages > Source: GitHub Actions. Then Actions > p
 
 The page has five views, switched by the address after `#`: Overview, Try it (`#/try`), Errors, Results and About. Overview, Errors and Results need no service. They read `data/showcase.json`, so a hosted copy always has something to show.
 
+The order follows the story: Overview (a four-chapter tour), Results, Errors, Try it, About. Each page ends with a link to the next one. The colours are defined once at the top of `style.css` (warm palette: deep brown, amber, wheat, dusty sky blue) with a dark version below it. If you change the accent colour, regenerate the PNG icons in `icons/` and the colours in `manifest.webmanifest`. After changing any file in this folder, bump the cache name in `sw.js` so phones fetch the new version.
+
 To refresh that file after new results land in `results/`:
 
     python scripts/build_showcase.py

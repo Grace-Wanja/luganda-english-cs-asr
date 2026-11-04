@@ -4,6 +4,7 @@
 const VIEWS = ["overview", "try", "errors", "results", "about"];
 const TITLES = { overview: "Overview", try: "Try it", errors: "Errors", results: "Results", about: "About" };
 const PAGE = 20;
+const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -80,7 +81,7 @@ function renderHero(data) {
   const clip = data.clips.find((c) => c.id === data.featured.id);
   if (!clip) { box.replaceChildren(el("p", "proof-loading", "The example clip is not in the saved data.")); return; }
   const cap = el("figcaption");
-  cap.append(`A real clip from the SALT test set (speaker ${clip.speaker}). The highlighted words are English. ${data.featured.note} `);
+  cap.append(`A real clip from the SALT test set (speaker ${clip.speaker}). With the marks on, the highlighted words are English. ${data.featured.note} `);
   const more = el("a", "", "See more errors");
   more.href = "#/errors";
   cap.append(more, ".");
@@ -125,6 +126,34 @@ function renderGlance(data) {
     d.append(el("dt", "", label), el("dd", "", fig));
     return d;
   }));
+  countUpWhenSeen($("glance"));
+}
+
+// The three numbers count up once, the first time they scroll into view. The final text is always the real value.
+function countUpWhenSeen(box) {
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    for (const dd of box.querySelectorAll("dd")) animateCount(dd);
+  }, { threshold: 0.6 });
+  io.observe(box);
+}
+
+function animateCount(dd) {
+  const final = dd.textContent;
+  const m = final.match(/^([\d,.]+)(.*)$/);
+  if (!m) return;
+  const target = parseFloat(m[1].replace(/,/g, ""));
+  const decimals = (m[1].split(".")[1] || "").length;
+  const fmt = (v) => v.toLocaleString("en", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + m[2];
+  const start = performance.now(), ms = 900;
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / ms);
+    dd.textContent = t < 1 ? fmt(target * (1 - Math.pow(1 - t, 3))) : final;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 function wrongKinds(c) { return { mms: c.mms.err > 0, whisper: c.whisper.err > 0 }; }
@@ -208,7 +237,72 @@ async function loadData() {
   }
 }
 
+// ---------- the guided tour on the Overview ----------
+
+function setupTour() {
+  // Links to a chapter scroll the page. They must not change the address, because the address picks the page.
+  for (const a of document.querySelectorAll("[data-scroll]")) {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = $(a.getAttribute("href").slice(1));
+      if (target) target.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  const chapters = [...document.querySelectorAll(".chapter")];
+  if (!("IntersectionObserver" in window)) { chapters.forEach((c) => c.classList.add("in")); return; }
+  const reveal = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  chapters.forEach((c) => reveal.observe(c));
+
+  const dots = [...document.querySelectorAll("[data-dot]")];
+  const here = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const d of dots) d.classList.toggle("on", d.dataset.dot === e.target.id);
+    }
+  }, { rootMargin: "-40% 0px -50% 0px" });
+  chapters.forEach((c) => here.observe(c));
+}
+
+function setupMarks() {
+  const btn = $("marks-toggle"), box = $("hero-proof");
+  btn.addEventListener("click", () => {
+    const on = box.dataset.marks !== "on";
+    box.dataset.marks = on ? "on" : "off";
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "Hide the marks" : "Mark the mistakes";
+  });
+}
+
+function setupTabs() {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const select = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      select(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+  for (const b of document.querySelectorAll("[data-tab-next]")) {
+    b.addEventListener("click", () => select($(`tab-${b.dataset.tabNext}`), true));
+  }
+}
+
 drawHeroArt();
+setupTour(); setupMarks(); setupTabs();
 window.addEventListener("hashchange", route);
 route();
 loadData();
