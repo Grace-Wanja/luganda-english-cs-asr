@@ -30,7 +30,7 @@ Sizes are rough guesses: S is up to 1 hour, M is 2 to 3 hours, L is half a day o
 
 | Step | State |
 |------|-------|
-| 0. Open facts | Consent confirmed for the first 4 speakers (4 Nov). Still open: submission date, Mr. Osolo's answer, whether fine-tuning is a stretch |
+| 0. Open facts | Consent confirmed for the first 4 speakers (4 Nov). Still open: submission date, Mr. Osolo's answer on the demo |
 | 1. Package the toolkit | Built, PR #25 open. Not done until `requirements.txt` is pinned after a good Colab run |
 | 2. Pilot data to a manifest | Yours to do. `csasr check-manifest` is ready to check it (in #25) |
 | 3. First pilot score | Waits for step 2. Needs a Colab GPU run |

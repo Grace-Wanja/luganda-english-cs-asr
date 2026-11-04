@@ -1,6 +1,6 @@
 # Decisions (latest source of truth)
 
-Last updated: 2026-11-03
+Last updated: 2026-11-04
 
 ## Scope
 - Final-year project: code-switched Luganda-English speech recognition. Nothing else.
@@ -17,7 +17,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 2. Annotate with written rules for loanwords versus true switches ([docs/annotation_rules_v0.md](docs/annotation_rules_v0.md)).
 3. Evaluate pretrained models (MMS-1B-All and Sunbird Whisper large-v3) with stratified WER: Luganda / English / mixed utterances, later switch points and mixed words. Include a language-setting test: Luganda, English, auto-detect.
 4. Error analysis.
-5. Parked: few-shot fine-tuning. No model is trained in this project.
+5. Future work: few-shot fine-tuning, only after the benchmark is done. No model is trained in this project.
 
 ## Upgrades (only if access is granted)
 - B: Makerere Radio Speech Corpus (20 h transcribed + guideline) for rules, a natural-switching pilot and a Luganda control set.
