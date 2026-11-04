@@ -83,8 +83,15 @@ def waveform_pixels(page) -> int:
     return page.evaluate("""() => {
         const c = document.getElementById('wave'), g = c.getContext('2d');
         const d = g.getImageData(0, 0, c.width, c.height).data;
+        // the waveform colour is whatever the page's accent is, so read it instead of hard-coding it
+        const probe = document.createElement('canvas').getContext('2d');
+        probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        probe.fillRect(0, 0, 1, 1);
+        const [ar, ag, ab] = probe.getImageData(0, 0, 1, 1).data;
         let n = 0;
-        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && d[i] < 40 && d[i + 1] > 90) n++;
+        for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] > 200 && Math.abs(d[i] - ar) < 12 && Math.abs(d[i + 1] - ag) < 12 && Math.abs(d[i + 2] - ab) < 12) n++;
+        }
         return n;
     }""")
 
@@ -180,6 +187,35 @@ def test_navigation_switches_pages(browser, servers):
     page.goto(servers.split("?")[0] + "#/nonsense")  # an unknown address falls back to the overview
     page.wait_for_selector("#h-overview", state="visible")
 
+
+def test_overview_tour_is_interactive(browser, servers):
+    page = open_view(browser, servers, "overview", "#hero-proof .w.wrong")
+    assert page.get_attribute("#hero-proof", "data-marks") == "off"  # marks wait until asked for
+    page.click("#marks-toggle")
+    assert page.get_attribute("#hero-proof", "data-marks") == "on"
+    assert page.get_attribute("#marks-toggle", "aria-pressed") == "true"
+    # the three steps of "How we test" show one panel at a time
+    assert page.is_visible("#panel-listen") and not page.is_visible("#panel-hear")
+    page.click("#tab-hear")
+    assert page.is_visible("#panel-hear") and not page.is_visible("#panel-listen")
+    page.click("[data-tab-next='compare']")
+    assert page.is_visible("#panel-compare")
+    # "Start the tour" scrolls to chapter 1 but must not change the address (the address picks the page)
+    page.click("a.button[href='#ch-example']")
+    page.wait_for_timeout(800)
+    assert "ch-example" not in page.evaluate("location.hash")
+    assert page.is_visible("#h-overview") is True
+    assert page.evaluate("document.getElementById('ch-example').getBoundingClientRect().top") < 400
+    # the saved numbers end on their real values
+    page.evaluate("document.getElementById('glance').scrollIntoView()")
+    page.wait_for_timeout(1400)
+    assert "20.9%" in page.inner_text("#glance") and "13.3%" in page.inner_text("#glance")
+
+
+def test_pages_lead_to_the_next_page(browser, servers):
+    page = open_view(browser, servers, "results", "#results-bars .row-bar")
+    page.click("section[data-view='results'] .next-card")
+    page.wait_for_selector("#h-errors", state="visible")
 
 def test_slow_first_clip_explains_the_wait(browser, servers, tone):
     ctx = browser.new_context(viewport={"width": 390, "height": 844})
