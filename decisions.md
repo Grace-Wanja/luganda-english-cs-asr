@@ -1,6 +1,6 @@
 # Decisions (latest source of truth)
 
-Last updated: 2026-11-03
+Last updated: 2026-11-04
 
 ## Scope
 - Final-year project: code-switched Luganda-English speech recognition. Nothing else.
@@ -13,11 +13,11 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 
 ## Core plan (Pipeline A: needs nobody's permission)
 (Updated 3 Nov 2026 to match the mid-semester one-pager of 14 Oct, which is more recent than the original numbers.)
-1. Record about 1 h of consented speech from 8-10 speakers (stretch: 2 h). 16 min recorded by 27 Oct.
+1. Record about 1 h of consented speech from 8-10 speakers (stretch: 2 h). So far (reported 4 Nov 2026): 16 min from 4 speakers, all consented. About 6 more speakers at about 7 min each would reach 1 h.
 2. Annotate with written rules for loanwords versus true switches ([docs/annotation_rules_v0.md](docs/annotation_rules_v0.md)).
 3. Evaluate pretrained models (MMS-1B-All and Sunbird Whisper large-v3) with stratified WER: Luganda / English / mixed utterances, later switch points and mixed words. Include a language-setting test: Luganda, English, auto-detect.
 4. Error analysis.
-5. Parked: few-shot fine-tuning. No model is trained in this project.
+5. Future work: few-shot fine-tuning, only after the benchmark is done. No model is trained in this project.
 
 ## Upgrades (only if access is granted)
 - B: Makerere Radio Speech Corpus (20 h transcribed + guideline) for rules, a natural-switching pilot and a Luganda control set.
@@ -32,7 +32,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 - [ ] Ask Makerere: may we add tags to a private copy of the CC BY-NC-ND corpus?
 - [ ] UCU ethics route and consent form
 - [x] Annotation rules v0 drafted (19 Oct 2026). Still to do: spelling decisions, native Luganda speaker check
-- [ ] Confirm consent and ethics are in place for the recordings made so far
+- [x] Consent for the first 4 speakers (16 min): Grace confirmed on 4 Nov 2026 that they had consented. Keep the signed or recorded consent off GitHub, and use the UCU consent form for the next speakers
 - [ ] Ask Mr. Osolo: is a phone-installable web page enough for the app requirement, and what response time is acceptable for the demo?
 - [ ] Choose where to host the models (not tested yet; see Step 5 in the MVP pipeline)
 - [ ] Luganda speaker to check FLEURS reference spellings (e.g. emere vs emmere)
