@@ -1,0 +1,136 @@
+"""Drives the web page in a real browser against the API's fake backend.
+
+Skipped unless Playwright with a browser is installed (pip install playwright) and the API
+module exists. Uses Chromium's fake microphone, so no real audio is involved.
+"""
+import functools
+import http.server
+import math
+import os
+import socketserver
+import struct
+import threading
+import wave
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("fastapi")
+pytest.importorskip("uvicorn")
+pytest.importorskip("cs_asr.api")
+sync_api = pytest.importorskip("playwright.sync_api")
+
+import uvicorn  # noqa: E402
+
+from cs_asr import api  # noqa: E402
+
+WEB = Path(__file__).resolve().parents[1] / "web"
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@pytest.fixture(scope="module")
+def servers():
+    server = uvicorn.Server(uvicorn.Config(api.create_app(fake=True), port=7861, log_level="error"))
+    threading.Thread(target=server.run, daemon=True).start()
+    handler = functools.partial(Quiet, directory=str(WEB))
+    socketserver.TCPServer.allow_reuse_address = True
+    static = socketserver.TCPServer(("127.0.0.1", 7862), handler)
+    threading.Thread(target=static.serve_forever, daemon=True).start()
+    yield "http://127.0.0.1:7862/?api=http://127.0.0.1:7861"
+    server.should_exit = True
+    static.shutdown()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_api.sync_playwright() as p:
+        try:
+            b = p.chromium.launch(
+                executable_path=os.environ.get("CHROMIUM_PATH") or None,  # optional: a Chromium you already have
+                args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
+        except Exception as exc:  # no browser installed
+            pytest.skip(f"no browser: {exc}")
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def tone(tmp_path):
+    path = tmp_path / "tone.wav"
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(44100)
+        w.writeframes(b"".join(
+            struct.pack("<h", int(9000 * math.sin(2 * math.pi * 220 * t / 44100))) for t in range(44100 * 3)))
+    return path
+
+
+def open_page(browser, url, **kw):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, permissions=["microphone"], **kw)
+    page = ctx.new_page()
+    page.goto(url)
+    page.wait_for_function("document.getElementById('service').dataset.state === 'ready'", timeout=15000)
+    return page
+
+
+def waveform_pixels(page) -> int:
+    """How many canvas pixels are drawn in the waveform colour (not the resting line)."""
+    return page.evaluate("""() => {
+        const c = document.getElementById('wave'), g = c.getContext('2d');
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && d[i] < 40 && d[i + 1] > 90) n++;
+        return n;
+    }""")
+
+
+def test_upload_shows_transcript_and_waveform(browser, servers, tone):
+    page = open_page(browser, servers)
+    assert page.is_visible("#test-mode")  # the fake backend must be labelled as test mode
+    page.set_input_files("#file", str(tone))
+    page.wait_for_selector(".transcript:not(.pending)", timeout=20000)
+    assert "fake transcript" in page.inner_text(".transcript")
+    assert waveform_pixels(page) > 0
+    page.set_viewport_size({"width": 600, "height": 700})  # a resize must not wipe the waveform
+    page.wait_for_timeout(200)
+    assert waveform_pixels(page) > 0
+
+
+def test_recording_with_the_fake_microphone(browser, servers):
+    page = open_page(browser, servers)
+    page.click("#record")
+    page.wait_for_timeout(1500)
+    assert page.get_attribute("#record", "aria-pressed") == "true"
+    page.click("#record")
+    page.wait_for_selector(".transcript:not(.pending)", timeout=20000)
+    assert ", lug]" in page.inner_text(".transcript")
+
+
+def test_compare_both_with_auto_skips_mms(browser, servers, tone):
+    page = open_page(browser, servers)
+    page.select_option("#model", "both")
+    page.click('label:has(input[value="auto"])')
+    page.set_input_files("#file", str(tone))
+    page.wait_for_function(
+        "document.querySelectorAll('.result').length === 2 && !document.querySelector('.transcript.pending')",
+        timeout=20000)
+    cards = page.eval_on_selector_all(".result", "els => els.map(e => e.innerText)")
+    assert "no auto-detect" in cards[0] and "fake transcript" in cards[1]
+
+
+def test_mms_alone_disables_auto_detect(browser, servers):
+    page = open_page(browser, servers)
+    page.select_option("#model", "mms")
+    assert page.is_disabled('input[value="auto"]')
+
+
+def test_unreachable_service_is_reported(browser, servers):
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto(servers.split("?")[0] + "?api=http://127.0.0.1:1")
+    page.wait_for_function("document.getElementById('service').textContent.includes('Waking up')", timeout=15000)
