@@ -2,6 +2,9 @@
 // Record or upload a clip -> convert it to 16 kHz mono WAV in the browser -> POST /transcribe.
 
 const MAX_SECONDS = 30;
+// The first clip makes the service download and load a model, which can take many minutes.
+const TRANSCRIBE_TIMEOUT_MS = 20 * 60 * 1000;
+const SLOW_NOTICE_MS = window.__csasrSlowMs || 15000; // (the override lets a test see the notice quickly)
 const RATE = 16000;
 const FALLBACK_MODELS = {
   "mms": { label: "MMS-1B-All", languages: ["lug", "eng"] },
@@ -292,12 +295,12 @@ async function transcribe(clip) {
     body.append("model", key);
     body.append("language", language);
     try {
-      const res = await fetch(`${apiBase}/transcribe`, { method: "POST", body, signal: AbortSignal.timeout(180000) });
+      const res = await fetch(`${apiBase}/transcribe`, { method: "POST", body, signal: AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.detail || "The service could not transcribe this clip.");
       card.done(json);
     } catch (err) {
-      card.fail(err.name === "TimeoutError" ? "Transcription took too long. Try a shorter clip." :
+      card.fail(err.name === "TimeoutError" ? "Transcription took too long. The model may still be loading, so wait a minute and try again." :
                 err instanceof TypeError ? "Cannot reach the transcription service." : err.message);
     }
   }
@@ -310,9 +313,15 @@ function makeCard(label) {
   const h = document.createElement("h2"); h.textContent = label;
   const p = document.createElement("p"); p.className = "transcript pending"; p.textContent = "Transcribing...";
   root.append(h, p);
+  const slow = setTimeout(() => {
+    if (p.classList.contains("pending")) {
+      p.textContent = "Still working. The first clip downloads and loads the model, which can take several minutes. Keep this page open.";
+    }
+  }, SLOW_NOTICE_MS);
   return {
     root,
     done(r) {
+      clearTimeout(slow);
       p.className = "transcript"; p.textContent = r.text || "No speech was recognised.";
       const meta = document.createElement("p"); meta.className = "meta";
       for (const t of [`Clip length ${Number(r.audio_seconds).toFixed(1)} s`,
@@ -328,7 +337,7 @@ function makeCard(label) {
       });
       root.append(meta, copy);
     },
-    fail(message) { p.className = "transcript failed"; p.textContent = message; },
+    fail(message) { clearTimeout(slow); p.className = "transcript failed"; p.textContent = message; },
   };
 }
 
