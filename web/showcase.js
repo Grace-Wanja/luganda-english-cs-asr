@@ -1,4 +1,4 @@
-// Page routing and the pages that work without a server (Overview, Errors, Results).
+// Page routing, the pages that work without a server (Overview, Errors, Results), and the check box on Try it.
 // They read web/data/showcase.json, built from the saved result files by scripts/build_showcase.py.
 
 const VIEWS = ["overview", "try", "errors", "results", "about"];
@@ -237,6 +237,75 @@ async function loadData() {
   }
 }
 
+// ---------- check a live transcript against what the person said ----------
+
+// Same rules as cs_asr.evaluate.normalize: lower case, no punctuation, apostrophes and the letter n-with-tail kept.
+function words(text) {
+  return String(text).toLowerCase()
+    .replace(/[\u2019\u2018\u02bc`]/g, "'")
+    .replace(/[^\p{L}\p{N}_\s'\u014b]/gu, " ")
+    .split(/\s+/).filter(Boolean);
+}
+
+// Word-level edit alignment. Returns one op per word: "=" same, "s" wrong, "d" missed (in the reference only), "i" extra (in the model only).
+function align(ref, hyp) {
+  const n = ref.length, m = hyp.length;
+  const d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 0; i <= n; i++) d[i][0] = i;
+  for (let j = 0; j <= m; j++) d[0][j] = j;
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      d[i][j] = Math.min(d[i - 1][j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1), d[i - 1][j] + 1, d[i][j - 1] + 1);
+    }
+  }
+  const ops = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1)) {
+      ops.push(ref[i - 1] === hyp[j - 1] ? { t: "=", r: ref[i - 1], h: hyp[j - 1] } : { t: "s", r: ref[i - 1], h: hyp[j - 1] });
+      i--; j--;
+    } else if (i > 0 && d[i][j] === d[i - 1][j] + 1) { ops.push({ t: "d", r: ref[i - 1], h: "" }); i--; }
+    else { ops.push({ t: "i", r: "", h: hyp[j - 1] }); j--; }
+  }
+  return ops.reverse();
+}
+
+function setupCheck() {
+  const box = $("check");
+  if (!box) return;
+  const heard = new Map(); // model name -> what it wrote, for the current clip
+  const out = $("check-out");
+
+  window.addEventListener("csasr:new-clip", () => { heard.clear(); out.replaceChildren(); box.hidden = true; });
+  window.addEventListener("csasr:transcript", (e) => { heard.set(e.detail.label, e.detail.text); box.hidden = false; });
+
+  $("check-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ref = words($("check-text").value);
+    if (!ref.length) { out.replaceChildren(el("p", "note", "Type the sentence you said, then press the button.")); return; }
+    const runs = [...heard].map(([label, text]) => ({ label, ops: align(ref, words(text)) }));
+    // A reference word is underlined if any model got it wrong, so the top line is the same for every model.
+    const bad = ref.map((_, k) => runs.some((r) => {
+      let idx = -1;
+      for (const op of r.ops) { if (op.r) idx++; if (idx === k && op.t !== "=") return true; }
+      return false;
+    }));
+    const refOps = ref.map((w, k) => ({ t: bad[k] ? "s" : "=", r: w, h: w }));
+    const dl = el("dl", "lines");
+    dl.append(el("dt", "", "You said"), refLine(refOps));
+    for (const r of runs) {
+      const wrong = r.ops.filter((o) => o.t !== "=").length;
+      dl.append(el("dt", "", r.label), hypLine(r.ops, wrong / ref.length));
+    }
+    const legend = el("ul", "legend inline");
+    legend.setAttribute("aria-label", "How to read the marks");
+    for (const [cls, word, text] of [["wrong", "wrong", "heard differently"], ["missed", "missed", "left out"], ["extra", "extra", "not said"]]) {
+      const li = el("li"); li.append(el("span", `w ${cls}`, word), ` ${text}`); legend.append(li);
+    }
+    out.replaceChildren(dl, legend);
+  });
+}
+
 // ---------- the guided tour on the Overview ----------
 
 function setupTour() {
@@ -302,7 +371,7 @@ function setupTabs() {
 }
 
 drawHeroArt();
-setupTour(); setupMarks(); setupTabs();
+setupTour(); setupMarks(); setupTabs(); setupCheck();
 window.addEventListener("hashchange", route);
 route();
 loadData();

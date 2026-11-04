@@ -277,6 +277,7 @@ async function transcribe(clip) {
   const language = selectedLanguage();
   els.empty.hidden = true;
   els.list.replaceChildren();
+  window.dispatchEvent(new CustomEvent("csasr:new-clip")); // the check box starts again for each clip
 
   for (const key of selectedModels()) {
     const label = (models[key] || {}).label || key;
@@ -307,7 +308,7 @@ async function transcribe(clip) {
   busy = false; setControls(true);
 }
 
-function makeCard(label) {
+function makeCard(label) { // label is also what the check box calls this model
   const root = document.createElement("article");
   root.className = "result";
   const h = document.createElement("h2"); h.textContent = label;
@@ -323,6 +324,7 @@ function makeCard(label) {
     done(r) {
       clearTimeout(slow);
       p.className = "transcript"; p.textContent = r.text || "No speech was recognised.";
+      window.dispatchEvent(new CustomEvent("csasr:transcript", { detail: { label, text: r.text || "" } }));
       const meta = document.createElement("p"); meta.className = "meta";
       for (const t of [`Clip length ${Number(r.audio_seconds).toFixed(1)} s`,
                        `Transcribed in ${Number(r.processing_seconds).toFixed(1)} s`]) {
