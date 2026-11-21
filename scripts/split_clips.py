@@ -30,6 +30,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import wave
 from pathlib import Path
 
 import librosa
@@ -43,7 +44,18 @@ COLUMNS = ["utt_id", "audio_path", "speaker_id", "reference", "utt_type",
            "source_file", "start_s", "end_s", "notes"]
 
 
+def _is_16k_mono_wav(path: Path) -> bool:
+    try:
+        with wave.open(str(path), "rb") as w:
+            return w.getframerate() == SR and w.getnchannels() == 1 and w.getsampwidth() == 2
+    except (wave.Error, EOFError):
+        return False
+
+
 def to_16k_mono(src: Path, dst: Path) -> None:
+    if _is_16k_mono_wav(src):  # already in the right format: no ffmpeg needed
+        shutil.copyfile(src, dst)
+        return
     if not shutil.which("ffmpeg"):
         raise SystemExit("ffmpeg not found. Install it (see the steps) and open a new terminal.")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src),
