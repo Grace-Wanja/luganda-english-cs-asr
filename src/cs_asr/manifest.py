@@ -92,11 +92,15 @@ def check_manifest(path: str | Path, data_root: str | Path = "data",
         where = f"row {i + 2} ({row['utt_id'] or 'no utt_id'})"
         if not row["utt_id"].strip():
             report.errors.append(f"{where}: empty utt_id")
-        if not row["reference"].strip():
-            report.errors.append(f"{where}: empty reference")
-        if row["utt_type"] not in UTT_TYPES:
-            report.errors.append(
-                f"{where}: utt_type '{row['utt_type']}' must be one of {', '.join(sorted(UTT_TYPES))}")
+        unclear = "unclear" in str(row.get("notes", "")).lower()
+        if unclear and not row["reference"].strip():
+            report.warnings.append(f"{where}: marked unclear, left out of scoring")
+        else:
+            if not row["reference"].strip():
+                report.errors.append(f"{where}: empty reference")
+            if row["utt_type"] not in UTT_TYPES:
+                report.errors.append(
+                    f"{where}: utt_type '{row['utt_type']}' must be one of {', '.join(sorted(UTT_TYPES))}")
         if not SPEAKER_ID.match(row["speaker_id"]):
             report.warnings.append(
                 f"{where}: speaker_id '{row['speaker_id']}' is not an anonymous ID like spk03. "

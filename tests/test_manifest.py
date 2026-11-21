@@ -75,3 +75,14 @@ def test_no_audio_flag_skips_file_checks(pilot):
 def test_missing_file(tmp_path):
     r = check_manifest(tmp_path / "nope.csv")
     assert not r.ok
+
+
+def test_clip_marked_unclear_may_have_no_reference(pilot):
+    manifest, data = pilot
+    df = pd.read_csv(manifest, dtype=str, keep_default_na=False)
+    df["notes"] = ""
+    df.loc[0, ["reference", "utt_type", "notes"]] = ["", "", "overlap; unclear"]
+    df.to_csv(manifest, index=False)
+    r = check_manifest(manifest, data_root=data)
+    assert r.ok, r.errors
+    assert any("unclear" in w for w in r.warnings)

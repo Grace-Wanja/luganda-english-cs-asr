@@ -1,0 +1,41 @@
+import importlib.util
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+from fsspec.implementations.local import LocalFileSystem
+
+spec = importlib.util.spec_from_file_location(
+    "build_wordlist", Path(__file__).resolve().parents[1] / "scripts" / "build_wordlist.py")
+bw = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bw)
+
+
+def write(path, **cols):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.table(cols), path)
+
+
+def test_reads_luganda_text_and_skips_test_split_and_other_languages(tmp_path):
+    root = tmp_path / "salt"
+    write(root / "multispeaker-lug/train-00000.parquet", text=["Webale nnyo, emmere ennungi.", "Webale."], audio=[b"x", b"y"])
+    write(root / "multispeaker-lug/test-00000.parquet", text=["leaked test sentence"], audio=[b"z"])
+    write(root / "multispeaker-eng/train-00000.parquet", text=["english only here"], audio=[b"w"])
+    write(root / "text-all/train-00000.parquet", eng=["thank you"], lug=["Abaana n'abantu"])
+    sentences, used = bw.salt_text(LocalFileSystem(), [str(root)])
+    words = [w for s in sentences for w in bw.words_of(s)]
+    assert "webale" in words and "emmere" in words and "abaana" in words and "n'abantu" in words
+    assert "leaked" not in words and "english" not in words and "thank" not in words
+    assert len(used) == 2
+
+
+def test_words_of_keeps_apostrophes_and_drops_numbers():
+    assert bw.words_of("Ky’akasooli 2026, n'abantu!") == ["ky'akasooli", "n'abantu"]
+
+
+def test_is_test_looks_only_below_the_dataset_folder():
+    assert bw.is_test("datasets/Sunbird/salt/multispeaker-lug/test-00000-of-00001.parquet", "datasets/Sunbird/salt")
+    assert bw.is_test("datasets/Sunbird/salt@refs/convert/parquet/multispeaker-lug/test/0000.parquet",
+                      "datasets/Sunbird/salt@refs/convert/parquet")
+    assert not bw.is_test("/tmp/test_run/salt/multispeaker-lug/train-0.parquet", "/tmp/test_run/salt")
+    assert not bw.is_test("datasets/Sunbird/salt/multispeaker-lug/train-00000.parquet", "datasets/Sunbird/salt")
