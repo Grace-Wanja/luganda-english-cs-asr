@@ -76,10 +76,10 @@ def read_labels(path: Path) -> list[tuple[float, float, str, bool]]:
         parts = line.split("\t")
         if len(parts) < 3 or parts[0].startswith("\\"):  # skip blank and frequency lines
             continue
-        words = parts[2].lower().split()
-        if not words or not re.fullmatch(r"spk\d{2,}", words[0]):
+        m = re.match(r"(spk\d{2,})\s*(.*)", parts[2].strip().lower())  # also accepts "spk03overlap"
+        if not m:
             raise SystemExit(f"{path.name} line {i}: label '{parts[2]}' must start with a speaker code like spk02")
-        out.append((float(parts[0]), float(parts[1]), words[0], "overlap" in words[1:]))
+        out.append((float(parts[0]), float(parts[1]), m.group(1), "overlap" in m.group(2)))
     if not out:
         raise SystemExit(f"{path.name} has no labels")
     return out
@@ -127,7 +127,7 @@ def main() -> None:
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
 
-    rows, n = [], 0
+    rows, n, skipped = [], 0, []
     with tempfile.TemporaryDirectory() as tmp:
         for f in files:
             wav = Path(tmp) / "converted.wav"
@@ -139,7 +139,8 @@ def main() -> None:
                 segs = [(s, e, a.speaker, False) for s, e in find_clips(y, a.top_db, a.min_s, a.max_s)]
             for s, e, spk, overlap in segs:
                 s, e = max(0, s), min(len(y), e)
-                if e <= s:
+                if e - s < 0.3 * SR:  # a point label (click, not drag) has no length
+                    skipped.append(f"{f.name} at {s / SR:.1f} s ({spk})")
                     continue
                 n += 1
                 utt = f"{group}_{n:04d}"
@@ -173,6 +174,9 @@ def main() -> None:
     ov = sum("overlap" in r["notes"] for r in rows)
     if ov:
         print(f"Marked overlap: {ov} clip(s)")
+    if skipped:
+        print(f"Skipped {len(skipped)} label(s) with no length (drag over the speech, do not just click): "
+              + "; ".join(skipped))
     print(f"Clips:    {out_dir}\nManifest: {man}")
 
 
