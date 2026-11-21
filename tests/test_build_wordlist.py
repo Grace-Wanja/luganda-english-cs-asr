@@ -1,9 +1,11 @@
 import importlib.util
 from pathlib import Path
 
-import pyarrow as pa
-import pyarrow.parquet as pq
-from fsspec.implementations.local import LocalFileSystem
+import pytest
+
+pa = pytest.importorskip("pyarrow")  # only needed to build the word list; not installed in CI
+pq = pytest.importorskip("pyarrow.parquet")
+LocalFileSystem = pytest.importorskip("fsspec.implementations.local").LocalFileSystem
 
 spec = importlib.util.spec_from_file_location(
     "build_wordlist", Path(__file__).resolve().parents[1] / "scripts" / "build_wordlist.py")
