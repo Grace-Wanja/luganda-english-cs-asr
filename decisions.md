@@ -13,7 +13,7 @@ No annotated Luganda-English code-switched speech exists to train or measure rec
 
 ## Core plan (Pipeline A: needs nobody's permission)
 (Updated 3 Nov 2026 to match the mid-semester one-pager of 14 Oct, which is more recent than the original numbers.)
-1. Record about 1 h of consented speech from 8-10 speakers (stretch: 2 h). So far (reported 4 Nov 2026): 16 min from 4 speakers, all consented. About 6 more speakers at about 7 min each would reach 1 h.
+1. Record about 1 h of consented speech from 8-10 speakers (stretch: 2 h). So far (reported 4 Nov 2026): 16 min from 4 speakers, all consented. Measured 21 Nov 2026: two recorded conversations, 16 min 18 s in total (conv01 5:14, conv02 11:04); conv01 has 3 speakers and gives 39 single-turn clips (5.0 min). Speaker count across both still to confirm once conv02 is labelled. About 6 more speakers at about 7 min each would reach 1 h.
 2. Annotate with written rules for loanwords versus true switches ([docs/annotation_rules_v0.md](docs/annotation_rules_v0.md)).
 3. Evaluate pretrained models (MMS-1B-All and Sunbird Whisper large-v3) with stratified WER: Luganda / English / mixed utterances, later switch points and mixed words. Include a language-setting test: Luganda, English, auto-detect.
 4. Error analysis.
