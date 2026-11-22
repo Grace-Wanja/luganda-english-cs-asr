@@ -14,3 +14,10 @@ Detailed numbers and decisions live in `decisions.md`.
 ## 2026-10-18
 - Added this daily progress log and the `scripts/log_progress.sh` helper so each working day leaves a dated commit.
 - Set up a daily evening reminder to log and push work.
+
+## 2026-11-21 to 2026-11-22
+- Measured the own recordings: two conversations, conv01 5 min 14 s and conv02 11 min 4 s (16 min 18 s in total). Several people speak in each, with some overlap.
+- Changed the data plan for conversations: speaker turns are labelled by hand in Audacity, then cut into clips. Added `scripts/split_clips.py` (labels mode and pause mode) and fixed it for labels typed without a space and for clicks without a drag.
+- Labelled conv01 (39 turns, 3 speakers) and cut it into 39 clips, 5.0 min, all 16 kHz mono. 3 clips are marked overlap.
+- Built a browser tool for transcribing clips (`scripts/transcribe_ui.py`) with Luganda spelling suggestions from SALT text (PR #43, waiting to merge).
+- Next: transcribe conv01, label and cut conv02, then run both models on the clips.
