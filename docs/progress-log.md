@@ -19,5 +19,11 @@ Detailed numbers and decisions live in `decisions.md`.
 - Measured the own recordings: two conversations, conv01 5 min 14 s and conv02 11 min 4 s (16 min 18 s in total). Several people speak in each, with some overlap.
 - Changed the data plan for conversations: speaker turns are labelled by hand in Audacity, then cut into clips. Added `scripts/split_clips.py` (labels mode and pause mode) and fixed it for labels typed without a space and for clicks without a drag.
 - Labelled conv01 (39 turns, 3 speakers) and cut it into 39 clips, 5.0 min, all 16 kHz mono. 3 clips are marked overlap.
-- Built a browser tool for transcribing clips (`scripts/transcribe_ui.py`) with Luganda spelling suggestions from SALT text (PR #43, waiting to merge).
+- Built a browser tool for transcribing clips (`scripts/transcribe_ui.py`) with Luganda spelling suggestions from SALT text (PR #43, merged).
 - Next: transcribe conv01, label and cut conv02, then run both models on the clips.
+
+## 2026-11-23
+- Prepared the walkthrough for the supervisor meeting: scope from `decisions.md`, baseline results, the 39 cut clips from conv01, the transcription tool and the annotation rules.
+- Set up the demo path: `02_serve_api` notebook on a Colab GPU, with the demo page pointed at its tunnel link.
+- Still open: speaker count across both conversations, consent coverage for every speaker, and the final title.
+- Next: transcribe the first 10 conv01 clips, label and cut conv02, then run both models on the clips.
