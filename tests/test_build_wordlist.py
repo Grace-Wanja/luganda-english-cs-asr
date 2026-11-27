@@ -41,3 +41,22 @@ def test_is_test_looks_only_below_the_dataset_folder():
                       "datasets/Sunbird/salt@refs/convert/parquet")
     assert not bw.is_test("/tmp/test_run/salt/multispeaker-lug/train-0.parquet", "/tmp/test_run/salt")
     assert not bw.is_test("datasets/Sunbird/salt/multispeaker-lug/train-00000.parquet", "datasets/Sunbird/salt")
+
+
+def test_dictionary_adds_luganda_words_and_drops_english_looking_ones(tmp_path):
+    root = tmp_path / "dict"
+    write(root / "data/train-00000.parquet", English=["thank", "the cat sat"], Luganda=["okwebaza; t. you", "ekibbo; v.i"])
+    lug, eng, used = bw.dictionary_pairs(LocalFileSystem(), str(root))
+    assert len(used) == 1 and len(lug) == 2
+    eng_vocab = {w for e in eng for w in bw.words_of(e)}
+    from collections import Counter
+    added, dropped = bw.dictionary_words(lug, eng_vocab | {"you"}, Counter({"webale": 4}))
+    assert "okwebaza" in added and "ekibbo" in added
+    assert "you" not in added and dropped == 1
+    assert "t" not in added and "v" not in added and "i" not in added
+
+
+def test_dictionary_ignores_files_without_both_columns(tmp_path):
+    root = tmp_path / "dict"
+    write(root / "data/train-00000.parquet", text=["something"])
+    assert bw.dictionary_pairs(LocalFileSystem(), str(root))[2] == []

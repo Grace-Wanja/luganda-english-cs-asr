@@ -8,6 +8,13 @@ Writes data/wordlist_lug.txt: one word and how often it appears, most common fir
 It reads only the text column of SALT's Parquet files, so no audio is downloaded.
 The test split is never used. Add your own Luganda text files with --extra a.txt b.txt.
 
+A second source, the open English-Luganda dictionary pkyoyetera/luganda_english_dataset
+(Apache-2.0, about 78,000 pairs), adds Luganda words SALT does not have, so the list does
+not depend on SALT alone. Its English side is saved as data/wordlist_eng.txt, which lets
+the transcription tool tell an English word from an unknown word. Skip it with --no-dictionary.
+The dictionary is community made and has some mistakes, so a word being in the list does not
+prove it is correct Luganda. Ask a Luganda speaker about the words you are unsure of.
+
 The list helps you spell consistently. It is not a dictionary: it has no meanings,
 and a word missing from it may still be correct (names, English, rare words).
 """
@@ -20,6 +27,8 @@ from pathlib import Path
 
 REPO = "datasets/Sunbird/salt"
 LUG_CONFIGS = ("multispeaker-lug", "studio-lug")  # Luganda speech configs; their column "text" is Luganda
+DICT_REPO = "datasets/pkyoyetera/luganda_english_dataset"
+DICT_LUG, DICT_ENG = "Luganda", "English"  # column names of that dataset
 LUG_COLUMNS = re.compile(r"^(lug|lug_text|luganda)$")  # text-only configs name the Luganda column this way
 
 
@@ -74,10 +83,59 @@ def salt_text(fs, roots: list[str]) -> tuple[list[str], list[str]]:
     return sentences, used
 
 
+def dictionary_pairs(fs, root: str) -> tuple[list[str], list[str], list[str]]:
+    """Luganda and English text from a dictionary dataset with Luganda and English columns."""
+    import pyarrow.parquet as pq
+
+    lug, eng, used = [], [], []
+    for f in sorted(fs.glob(f"{root}/**/*.parquet")):
+        try:
+            with fs.open(f, "rb") as fh:
+                pf = pq.ParquetFile(fh)
+                names = pf.schema_arrow.names
+                if DICT_LUG not in names or DICT_ENG not in names:
+                    continue
+                t = pf.read(columns=[DICT_LUG, DICT_ENG])
+                lug += [x for x in t.column(DICT_LUG).to_pylist() if isinstance(x, str)]
+                eng += [x for x in t.column(DICT_ENG).to_pylist() if isinstance(x, str)]
+                used.append(f)
+        except Exception as exc:
+            print(f"  skipped {f}: {str(exc)[:120]}")
+    return lug, eng, used
+
+
+def dictionary_words(lug_entries: list[str], eng_vocab: set[str], known: set[str]) -> tuple[Counter, int]:
+    """Luganda words from dictionary entries, each counted once per entry.
+
+    Entries sometimes hold English glosses or markers (v.i, n.i). One-letter words are dropped, and
+    a word that is also an English word is kept only if SALT already has it.
+    """
+    out: Counter = Counter()
+    dropped = 0
+    for entry in lug_entries:
+        for w in set(words_of(entry)):
+            if len(w) < 2:
+                continue
+            if w in eng_vocab and w not in known:
+                dropped += 1
+                continue
+            out[w] += 1
+    return out, dropped
+
+
+def write_list(path: Path, counts: Counter) -> int:
+    words = counts.most_common()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{w}\t{c}\n" for w, c in words), encoding="utf-8")
+    return len(words)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default="data/wordlist_lug.txt")
     ap.add_argument("--extra", nargs="*", default=[], help="your own Luganda text files (UTF-8)")
+    ap.add_argument("--eng-out", default="data/wordlist_eng.txt", help="English words from the dictionary")
+    ap.add_argument("--no-dictionary", action="store_true", help="use SALT only")
     ap.add_argument("--min-count", type=int, default=1, help="drop words seen fewer times than this")
     a = ap.parse_args()
 
@@ -95,6 +153,27 @@ def main() -> None:
     else:
         print("  No SALT text found. Check that you are logged in (hf auth login) and that your\n"
               "  account has access to Sunbird/salt on huggingface.co.")
+
+    if not a.no_dictionary:
+        print("Reading the English-Luganda dictionary (pkyoyetera/luganda_english_dataset)...")
+        try:
+            lug_entries, eng_entries, d_used = dictionary_pairs(HfFileSystem(), DICT_REPO)
+        except Exception as exc:
+            lug_entries, eng_entries, d_used = [], [], []
+            print(f"  could not read it: {str(exc)[:150]}")
+        if d_used:
+            eng_counts: Counter = Counter()
+            for e in eng_entries:
+                eng_counts.update(words_of(e))
+            added, dropped = dictionary_words(lug_entries, set(eng_counts), set(counts))
+            new = [w for w in added if w not in counts]
+            counts.update(added)
+            n_eng = write_list(Path(a.eng_out), eng_counts)
+            print(f"  {len(lug_entries):,} entries from {len(d_used)} file(s): {len(new):,} new Luganda words, "
+                  f"{dropped:,} English-looking words left out")
+            print(f"  Wrote {n_eng:,} English words to {a.eng_out}")
+        else:
+            print("  No dictionary data read. The list is SALT only.")
 
     for extra in a.extra:
         text = Path(extra).read_text(encoding="utf-8-sig")

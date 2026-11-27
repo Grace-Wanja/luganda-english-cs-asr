@@ -55,3 +55,26 @@ def test_audio_outside_data_folder_is_not_served(tmp_path):
     man.write_text("utt_id,audio_path,speaker_id,reference,utt_type\na_0001,../secret.wav,spk01,,\n", encoding="utf-8")
     (tmp_path.parent / "secret.wav").write_bytes(b"x")
     assert ui.Manifest(man, tmp_path).audio_file("a_0001") is None
+
+
+def test_unknown_words_need_both_lists_and_skip_known_parts():
+    from collections import Counter
+    lug, eng = Counter({"nja": 5, "kujja": 3, "abantu": 9}), Counter({"tomorrow": 4, "okay": 2})
+    assert ui.unknown_words("nja kujja tomorrow n'abantu ab-ange xyzw", lug, eng) == ["ab-ange", "xyzw"]
+    assert ui.unknown_words("anything", lug, Counter()) == []
+    assert ui.unknown_words("anything", Counter(), eng) == []
+
+
+def test_check_note_is_written_and_replaced_on_each_save(tmp_path):
+    man = tmp_path / "pilot.csv"
+    with open(man, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["utt_id", "audio_path", "speaker_id", "reference", "utt_type", "notes"])
+        w.writerow(["a1", "clips/a1.wav", "spk01", "", "", "overlap"])
+    m = ui.Manifest(man, tmp_path)
+    m.save("a1", "nja kujja", "luganda", False, False, unknown=["kujja"])
+    assert m.find("a1")["notes"] == "overlap; check: kujja"
+    m.save("a1", "nja kujja", "luganda", True, False, unknown=[])
+    assert m.find("a1")["notes"] == "overlap; unsure"
+    m.save("a1", "xx", "luganda", False, True, unknown=["xx"])
+    assert m.find("a1")["notes"] == "overlap; unclear"

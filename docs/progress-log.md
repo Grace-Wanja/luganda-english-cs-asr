@@ -27,3 +27,10 @@ Detailed numbers and decisions live in `decisions.md`.
 - Set up the demo path: `02_serve_api` notebook on a Colab GPU, with the demo page pointed at its tunnel link.
 - Still open: speaker count across both conversations, consent coverage for every speaker, and the final title.
 - Next: transcribe the first 10 conv01 clips, label and cut conv02, then run both models on the clips.
+
+## 2026-11-27
+- Built the Luganda spelling list from SALT text (30,295 words, test split excluded) and used the transcription tool on the first conv01 clips.
+- Added a second spelling source, an open English-Luganda dictionary, and an English word list, so the spelling list does not depend on SALT alone.
+- The tool now fills the notes column itself: `check: ...` lists words that are in neither list, so a Luganda speaker can review only those.
+- Documented the spelling sources and their limits in the annotation rules.
+- Next: finish transcribing conv01, then label and cut conv02.
