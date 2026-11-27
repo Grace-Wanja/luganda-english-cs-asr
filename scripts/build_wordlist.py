@@ -96,8 +96,10 @@ def dictionary_pairs(fs, root: str) -> tuple[list[str], list[str], list[str]]:
                 if DICT_LUG not in names or DICT_ENG not in names:
                     continue
                 t = pf.read(columns=[DICT_LUG, DICT_ENG])
-                lug += [x for x in t.column(DICT_LUG).to_pylist() if isinstance(x, str)]
-                eng += [x for x in t.column(DICT_ENG).to_pylist() if isinstance(x, str)]
+                for l, e in zip(t.column(DICT_LUG).to_pylist(), t.column(DICT_ENG).to_pylist()):
+                    if isinstance(l, str) and isinstance(e, str):  # keep the two sides in step
+                        lug.append(l)
+                        eng.append(e)
                 used.append(f)
         except Exception as exc:
             print(f"  skipped {f}: {str(exc)[:120]}")
@@ -130,11 +132,23 @@ def write_list(path: Path, counts: Counter) -> int:
     return len(words)
 
 
+def write_pairs(path: Path, lug_entries: list[str], eng_entries: list[str]) -> int:
+    """One dictionary entry per line: Luganda, a tab, English. Lets the tool search by word or meaning."""
+    def one_line(x: str) -> str:
+        return " ".join(x.split())
+    rows = [(one_line(l), one_line(e)) for l, e in zip(lug_entries, eng_entries)]
+    rows = [(l, e) for l, e in rows if l and e]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{l}\t{e}\n" for l, e in rows), encoding="utf-8")
+    return len(rows)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default="data/wordlist_lug.txt")
     ap.add_argument("--extra", nargs="*", default=[], help="your own Luganda text files (UTF-8)")
     ap.add_argument("--eng-out", default="data/wordlist_eng.txt", help="English words from the dictionary")
+    ap.add_argument("--dict-out", default="data/dictionary_lug_eng.tsv", help="dictionary pairs for the tool's look-up box")
     ap.add_argument("--no-dictionary", action="store_true", help="use SALT only")
     ap.add_argument("--min-count", type=int, default=1, help="drop words seen fewer times than this")
     a = ap.parse_args()
@@ -172,6 +186,8 @@ def main() -> None:
             print(f"  {len(lug_entries):,} entries from {len(d_used)} file(s): {len(new):,} new Luganda words, "
                   f"{dropped:,} English-looking words left out")
             print(f"  Wrote {n_eng:,} English words to {a.eng_out}")
+            n_pairs = write_pairs(Path(a.dict_out), lug_entries, eng_entries)
+            print(f"  Wrote {n_pairs:,} dictionary entries to {a.dict_out}")
         else:
             print("  No dictionary data read. The list is SALT only.")
 

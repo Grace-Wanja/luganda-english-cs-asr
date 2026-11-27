@@ -78,3 +78,34 @@ def test_check_note_is_written_and_replaced_on_each_save(tmp_path):
     assert m.find("a1")["notes"] == "overlap; unsure"
     m.save("a1", "xx", "luganda", False, True, unknown=["xx"])
     assert m.find("a1")["notes"] == "overlap; unclear"
+
+
+def _dict():
+    d = ui.Dictionary()
+    d.add("emmere", "food; meal")
+    d.add("okwebaza", "to thank")
+    return d
+
+
+def test_lookup_status_similar_spellings_and_dictionary():
+    from collections import Counter
+    lug = Counter({"emmere": 30, "emere": 1, "nnyo": 50, "webale": 9, "okwebaza": 2})
+    eng = Counter({"food": 3, "market": 2})
+    res = {r["word"]: r for r in ui.lookup("emere nnyo market zzzz", lug, eng, _dict(), {"nnyo": "2026-11-27"})}
+    assert res["nnyo"]["status"] == "confirmed" and res["nnyo"]["similar"] == []
+    assert res["emere"]["status"] == "in word list" and res["emere"]["similar"][0][0] == "emmere"
+    assert res["market"]["status"] == "english word"
+    assert res["zzzz"]["status"] == "not found" and res["zzzz"]["entries"] == []
+    r2 = ui.lookup("emmere food", lug, eng, _dict(), {})
+    assert r2[0]["entries"] == [["emmere", "food; meal"]]
+    assert r2[1]["from_english"] == [["emmere", "food; meal"]]  # an English meaning finds the Luganda word
+
+
+def test_dictionary_file_and_approved_file_round_trip(tmp_path):
+    f = tmp_path / "d.tsv"
+    f.write_text("emmere\tfood\nbroken line without tab\n", encoding="utf-8")
+    assert len(ui.Dictionary(f)) == 1
+    a = tmp_path / "approved.tsv"
+    a.write_text("nnyo\t2026-11-27\n\n", encoding="utf-8")
+    assert ui.load_approved(a) == {"nnyo": "2026-11-27"}
+    assert ui.load_approved(tmp_path / "missing.tsv") == {}
