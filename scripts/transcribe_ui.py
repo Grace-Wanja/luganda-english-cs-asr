@@ -9,6 +9,11 @@ data/manifests/pilot.csv. A copy of the manifest as it was is kept as pilot.csv.
 Spelling suggestions come from data/wordlist_lug.txt (build it with
 scripts/build_wordlist.py) and from words you have already typed, so the same word is
 spelled the same way in every clip. The tool works without the word list too.
+
+The notes column is also filled in for you. When data/wordlist_eng.txt exists as well,
+each save writes "check: word word" in notes, listing the words that are in neither the
+Luganda nor the English list. Those are the words to ask a Luganda speaker about, so
+the review can focus on them. The note is rewritten on every save.
 """
 from __future__ import annotations
 
@@ -27,6 +32,8 @@ from urllib.parse import unquote, urlparse
 
 UTT_TYPES = ("luganda", "english", "mixed")
 FLAGS = ("unsure", "unclear")  # set by this tool; other notes (overlap, long) are kept
+CHECK = "check:"  # notes starting with this are written by the tool and replaced on each save
+MAX_CHECK = 8
 PUNCT = re.compile(r"[.,!?;:\"()\[\]{}…“”«»/\\*_=+<>|~`^]")
 
 
@@ -41,9 +48,25 @@ def words_of(text: str) -> list[str]:
     return [w.strip("'-") for w in re.findall(r"[^\W\d_]+(?:['-][^\W\d_]+)*", text.lower()) if w.strip("'-")]
 
 
-def set_flags(notes: str, unsure: bool, unclear: bool) -> str:
-    keep = [n.strip() for n in notes.split(";") if n.strip() and n.strip() not in FLAGS]
-    return "; ".join(keep + [f for f, on in (("unsure", unsure), ("unclear", unclear)) if on])
+def unknown_words(text: str, lug: Counter, eng: Counter) -> list[str]:
+    """Words in neither word list, in the order they were said. Empty when a list is missing."""
+    if not lug or not eng:
+        return []
+    out: list[str] = []
+    for w in words_of(text):
+        parts = [p for p in re.split(r"['-]", w) if len(p) > 1]  # n'abantu: the lone n is a Luganda "and"
+        if w in lug or w in eng or all(p in lug or p in eng for p in parts):
+            continue
+        if w not in out:
+            out.append(w)
+    return out[:MAX_CHECK]
+
+
+def set_flags(notes: str, unsure: bool, unclear: bool, unknown: list[str] | None = None) -> str:
+    keep = [n.strip() for n in notes.split(";")
+            if n.strip() and n.strip() not in FLAGS and not n.strip().startswith(CHECK)]
+    extra = [f"{CHECK} {' '.join(unknown)}"] if unknown else []
+    return "; ".join(keep + [f for f, on in (("unsure", unsure), ("unclear", unclear)) if on] + extra)
 
 
 def is_done(row: dict) -> bool:
@@ -84,7 +107,8 @@ class Manifest:
         file = (self.data_root / row["audio_path"]).resolve()
         return file if self.data_root in file.parents and file.is_file() else None
 
-    def save(self, utt_id: str, reference: str, utt_type: str, unsure: bool, unclear: bool) -> dict:
+    def save(self, utt_id: str, reference: str, utt_type: str, unsure: bool, unclear: bool,
+             unknown: list[str] | None = None) -> dict:
         with self.lock:
             if self.path.stat().st_mtime != self.mtime:
                 self._load()  # changed on disk (e.g. Excel): start from that version
@@ -95,7 +119,7 @@ class Manifest:
                 raise ValueError(f"utt_type must be one of {', '.join(UTT_TYPES)}")
             row["reference"] = "" if unclear else clean_reference(reference)
             row["utt_type"] = "" if unclear else utt_type
-            row["notes"] = set_flags(row["notes"], unsure and not unclear, unclear)
+            row["notes"] = set_flags(row["notes"], unsure and not unclear, unclear, None if unclear else unknown)
             if not self.backed_up:
                 shutil.copyfile(self.path, self.path.with_name(self.path.name + ".bak"))
                 self.backed_up = True
@@ -132,7 +156,7 @@ def clip_seconds(file: Path) -> float:
         return 0.0
 
 
-def make_handler(m: Manifest, wordlist: Counter, page: bytes):
+def make_handler(m: Manifest, wordlist: Counter, page: bytes, eng_words: Counter | None = None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # keep the terminal quiet
             pass
@@ -193,7 +217,8 @@ def make_handler(m: Manifest, wordlist: Counter, page: bytes):
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
                 row = m.save(str(body.get("utt_id", "")), str(body.get("reference", "")),
-                             str(body.get("utt_type", "")), bool(body.get("unsure")), bool(body.get("unclear")))
+                             str(body.get("utt_type", "")), bool(body.get("unsure")), bool(body.get("unclear")),
+                             unknown_words(clean_reference(str(body.get("reference", ""))), wordlist, eng_words or Counter()))
                 self._json({"ok": True, "reference": row["reference"], "utt_type": row["utt_type"],
                             "notes": row["notes"], "done": is_done(row)})
             except (KeyError, ValueError, PermissionError) as e:
@@ -207,6 +232,7 @@ def main() -> None:
     ap.add_argument("--manifest", default="data/manifests/pilot.csv")
     ap.add_argument("--data-root", default="data")
     ap.add_argument("--wordlist", default="data/wordlist_lug.txt")
+    ap.add_argument("--eng-wordlist", default="data/wordlist_eng.txt")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
@@ -216,13 +242,16 @@ def main() -> None:
         raise SystemExit(f"{man} not found. Cut the clips first: python scripts/split_clips.py ...")
     m = Manifest(man, Path(a.data_root))
     words = load_wordlist(Path(a.wordlist))
+    eng_words = load_wordlist(Path(a.eng_wordlist))
     page = (Path(__file__).with_name("transcribe_ui.html")).read_bytes()
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(m, words, page))
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(m, words, page, eng_words))
     url = f"http://127.0.0.1:{a.port}"
     done = sum(is_done(r) for r in m.rows)
     print(f"{len(m.rows)} clips in {man}, {done} done.")
     print(f"Word list: {len(words)} words" if words else
           f"No word list at {a.wordlist}: suggestions will come from what you type (see scripts/build_wordlist.py).")
+    print("Notes: will list unknown words as 'check: ...'" if words and eng_words else
+          "Notes: only unsure and unclear for now. Run scripts/build_wordlist.py to get 'check:' notes.")
     print(f"Open {url}   (press Ctrl+C here to stop)")
     if not a.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()

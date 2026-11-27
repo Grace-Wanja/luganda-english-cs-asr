@@ -37,6 +37,8 @@ Open question for the native-speaker check: tests 2 and 3 depend on what is "nor
 ## 5. Transcription conventions
 Follow the Makerere transcription guide where it applies, so results can be compared: numbers written as words, no punctuation, diacritics normalised.
 
+Spelling sources and review. Spelling suggestions in the transcription tool come from two open sources, so the list does not rest on one dataset: the Luganda text of SALT (Sunbird, test split excluded) and the community English-Luganda dictionary `pkyoyetera/luganda_english_dataset` (Apache-2.0, known to contain some mistakes). Neither is a ground truth. SALT is also what the Sunbird Whisper model was trained on, so references that follow SALT spelling could favour that model slightly; this is reported as a limitation. The tool writes `check: ...` in the notes column listing words found in neither the Luganda nor the English list. Those words, and every clip marked `unsure`, go to a Luganda speaker for review, and the spellings they correct are recorded here.
+
 Still to decide (record the decision here once made):
 - [ ] Spacing and apostrophes in Luganda words
 - [ ] Double consonants (the FLEURS check, e.g. emere vs emmere)
