@@ -33,4 +33,5 @@ Detailed numbers and decisions live in `decisions.md`.
 - Added a second spelling source, an open English-Luganda dictionary, and an English word list, so the spelling list does not depend on SALT alone.
 - The tool now fills the notes column itself: `check: ...` lists words that are in neither list, so a Luganda speaker can review only those.
 - Documented the spelling sources and their limits in the annotation rules.
+- Added a look-up box to the transcription tool: type a word, a sentence or an English meaning to see whether each word is confirmed, in the word list or not found, similar spellings and dictionary entries. A word can be marked confirmed once a Luganda speaker or a trusted dictionary agrees (saved in `data/approved_spellings.tsv`).
 - Next: finish transcribing conv01, then label and cut conv02.

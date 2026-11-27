@@ -10,6 +10,12 @@ Spelling suggestions come from data/wordlist_lug.txt (build it with
 scripts/build_wordlist.py) and from words you have already typed, so the same word is
 spelled the same way in every clip. The tool works without the word list too.
 
+The box under the clip list looks up a word, a sentence or an English meaning. It shows whether
+each word is confirmed, in the word list, or unknown, spellings that look similar (nnyo / nyo,
+emere / emmere), and dictionary entries from data/dictionary_lug_eng.tsv. "Confirm" saves a spelling
+to data/approved_spellings.tsv. Confirm a word only when a Luganda speaker or a dictionary you trust
+agrees with it: the tool cannot decide what is correct, it only remembers what you decided.
+
 The notes column is also filled in for you. When data/wordlist_eng.txt exists as well,
 each save writes "check: word word" in notes, listing the words that are in neither the
 Luganda nor the English list. Those are the words to ask a Luganda speaker about, so
@@ -19,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import json
 import os
 import re
@@ -26,9 +33,10 @@ import shutil
 import threading
 import webbrowser
 from collections import Counter
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 UTT_TYPES = ("luganda", "english", "mixed")
 FLAGS = ("unsure", "unclear")  # set by this tool; other notes (overlap, long) are kept
@@ -137,6 +145,78 @@ class Manifest:
             return row
 
 
+def squash(w: str) -> str:
+    """Spelling with doubled letters collapsed, so emere and emmere match."""
+    return re.sub(r"(.)\1+", r"\1", w)
+
+
+class Dictionary:
+    """Luganda-English entries, searchable by a Luganda word or an English word."""
+
+    def __init__(self, path: Path | None = None):
+        self.rows: list[tuple[str, str]] = []
+        self.by_lug: dict[str, list[int]] = {}
+        self.by_eng: dict[str, list[int]] = {}
+        if path and path.is_file():
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                lug, _, eng = line.partition("\t")
+                if lug and eng:
+                    self.add(lug, eng)
+
+    def add(self, lug: str, eng: str) -> None:
+        i = len(self.rows)
+        self.rows.append((lug, eng))
+        for w in set(words_of(lug)):
+            self.by_lug.setdefault(w, []).append(i)
+        for w in set(words_of(eng)):
+            self.by_eng.setdefault(w, []).append(i)
+
+    def __len__(self) -> int:
+        return len(self.rows)
+
+
+def load_approved(path: Path) -> dict[str, str]:
+    out: dict[str, str] = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            w, _, when = line.partition("\t")
+            if w.strip():
+                out[w.strip().lower()] = when.strip()
+    return out
+
+
+def lookup(query: str, lug: Counter, eng: Counter, dic: Dictionary, approved: dict[str, str],
+           per_word: int = 5) -> list[dict]:
+    """For each word in the query: how sure we can be of its spelling, look-alikes and dictionary entries."""
+    by_first: dict[str, list[str]] = {}
+    for w in lug:
+        by_first.setdefault(w[:1], []).append(w)
+    out = []
+    for w in dict.fromkeys(words_of(query)):
+        if w in approved:
+            status = "confirmed"
+        elif w in lug:
+            status = "in word list"
+        elif w in eng:
+            status = "english word"
+        else:
+            status = "not found"
+        key = squash(w)
+        near = {x for x in by_first.get(w[:1], []) if x != w and squash(x) == key}
+        pool = [x for x in by_first.get(w[:1], []) if abs(len(x) - len(w)) <= 2 and x != w]
+        near.update(difflib.get_close_matches(w, pool, n=per_word, cutoff=0.8))
+        if w in approved:
+            near = set()  # a confirmed word needs no look-alikes
+        similar = sorted(near, key=lambda x: (-lug[x], x))[:per_word]
+        hits = dic.by_lug.get(w, [])[:per_word]
+        meaning_of = [list(dic.rows[i]) for i in hits]
+        from_english = [] if hits else [list(dic.rows[i]) for i in dic.by_eng.get(w, [])[:per_word]]
+        out.append({"word": w, "status": status, "count": lug.get(w, 0),
+                    "similar": [[x, lug[x], x in approved] for x in similar],
+                    "entries": meaning_of, "from_english": from_english})
+    return out
+
+
 def load_wordlist(path: Path) -> Counter:
     counts: Counter = Counter()
     if path.is_file():
@@ -156,7 +236,14 @@ def clip_seconds(file: Path) -> float:
         return 0.0
 
 
-def make_handler(m: Manifest, wordlist: Counter, page: bytes, eng_words: Counter | None = None):
+def make_handler(m: Manifest, wordlist: Counter, page: bytes, eng_words: Counter | None = None,
+                 dictionary: Dictionary | None = None, approved_path: Path | None = None):
+    dictionary = dictionary or Dictionary()
+    eng_words = eng_words if eng_words is not None else Counter()
+    approved = load_approved(approved_path) if approved_path else {}
+    for w in approved:
+        wordlist[w] += 50  # confirmed spellings rank first and are never listed as unknown
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # keep the terminal quiet
             pass
@@ -196,6 +283,10 @@ def make_handler(m: Manifest, wordlist: Counter, page: bytes, eng_words: Counter
                 return self._json({"list": len(wordlist), "mine": len(mine),
                                    "words": [[w, c, 1 if w in mine else 0]
                                              for w, c in (wordlist + Counter({w: c * 5 for w, c in mine.items()})).most_common()]})
+            if path == "/api/lookup":
+                q = parse_qs(urlparse(self.path).query).get("q", [""])[0][:300]
+                return self._json({"results": lookup(q, wordlist, eng_words, dictionary, approved),
+                                   "dictionary": len(dictionary)})
             if path.startswith("/audio/"):
                 file = m.audio_file(unquote(path[len("/audio/"):]))
                 if not file:
@@ -212,6 +303,21 @@ def make_handler(m: Manifest, wordlist: Counter, page: bytes, eng_words: Counter
             self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if urlparse(self.path).path == "/api/approve":
+                try:
+                    body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                    ws = words_of(str(body.get("word", "")))
+                    if len(ws) != 1 or approved_path is None:
+                        raise ValueError("Confirm one word at a time.")
+                    w = ws[0]
+                    if w not in approved:
+                        approved[w] = date.today().isoformat()
+                        wordlist[w] += 50
+                        with open(approved_path, "a", encoding="utf-8", newline="") as f:
+                            f.write(f"{w}\t{approved[w]}\n")
+                    return self._json({"ok": True, "word": w})
+                except (ValueError, OSError) as e:
+                    return self._json({"ok": False, "error": str(e)}, 400)
             if urlparse(self.path).path != "/api/save":
                 return self._send(404, b"not found", "text/plain")
             try:
@@ -233,6 +339,8 @@ def main() -> None:
     ap.add_argument("--data-root", default="data")
     ap.add_argument("--wordlist", default="data/wordlist_lug.txt")
     ap.add_argument("--eng-wordlist", default="data/wordlist_eng.txt")
+    ap.add_argument("--dictionary", default="data/dictionary_lug_eng.tsv")
+    ap.add_argument("--approved", default="data/approved_spellings.tsv")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
@@ -244,7 +352,7 @@ def main() -> None:
     words = load_wordlist(Path(a.wordlist))
     eng_words = load_wordlist(Path(a.eng_wordlist))
     page = (Path(__file__).with_name("transcribe_ui.html")).read_bytes()
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(m, words, page, eng_words))
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(m, words, page, eng_words, Dictionary(Path(a.dictionary)), Path(a.approved)))
     url = f"http://127.0.0.1:{a.port}"
     done = sum(is_done(r) for r in m.rows)
     print(f"{len(m.rows)} clips in {man}, {done} done.")

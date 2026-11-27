@@ -60,3 +60,17 @@ def test_dictionary_ignores_files_without_both_columns(tmp_path):
     root = tmp_path / "dict"
     write(root / "data/train-00000.parquet", text=["something"])
     assert bw.dictionary_pairs(LocalFileSystem(), str(root))[2] == []
+
+
+def test_pairs_file_has_one_entry_per_line(tmp_path):
+    out = tmp_path / "pairs.tsv"
+    n = bw.write_pairs(out, ["emmere;\n v.i", "", "okwebaza"], ["food", "x", "to thank"])
+    assert n == 2
+    assert out.read_text(encoding="utf-8").splitlines() == ["emmere; v.i\tfood", "okwebaza\tto thank"]
+
+
+def test_dictionary_pairs_stay_aligned_when_a_cell_is_empty(tmp_path):
+    root = tmp_path / "dict"
+    write(root / "data/train-00000.parquet", English=["one", None, "three"], Luganda=["emu", "bbiri", "ssatu"])
+    lug, eng, _ = bw.dictionary_pairs(LocalFileSystem(), str(root))
+    assert list(zip(lug, eng)) == [("emu", "one"), ("ssatu", "three")]
