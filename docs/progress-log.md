@@ -34,4 +34,6 @@ Detailed numbers and decisions live in `decisions.md`.
 - The tool now fills the notes column itself: `check: ...` lists words that are in neither list, so a Luganda speaker can review only those.
 - Documented the spelling sources and their limits in the annotation rules.
 - Added a look-up box to the transcription tool: type a word, a sentence or an English meaning to see whether each word is confirmed, in the word list or not found, similar spellings and dictionary entries. A word can be marked confirmed once a Luganda speaker or a trusted dictionary agrees (saved in `data/approved_spellings.tsv`).
-- Next: finish transcribing conv01, then label and cut conv02.
+- Finished typing the references for all 39 conv01 clips (36 count for scoring, 3 marked unclear).
+- Added `notebooks/03_pilot_eval.ipynb` and `src/cs_asr/pilot.py`: runs both models in five language settings on the transcribed clips and scores them by clip type with a bootstrap interval. Only a numbers table can be pushed to GitHub.
+- Next: run the notebook on conv01, then label and cut conv02.
