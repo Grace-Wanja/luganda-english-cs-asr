@@ -39,6 +39,14 @@ Follow the Makerere transcription guide where it applies, so results can be comp
 
 Spelling sources and review. Spelling suggestions in the transcription tool come from two open sources, so the list does not rest on one dataset: the Luganda text of SALT (Sunbird, test split excluded) and the community English-Luganda dictionary `pkyoyetera/luganda_english_dataset` (Apache-2.0, known to contain some mistakes). Neither is a ground truth. SALT is also what the Sunbird Whisper model was trained on, so references that follow SALT spelling could favour that model slightly; this is reported as a limitation. The tool writes `check: ...` in the notes column listing words found in neither the Luganda nor the English list. The look-up box in the tool can mark a spelling as confirmed (`data/approved_spellings.tsv`, with the date); confirm a word only when a Luganda speaker or a dictionary named here agrees. Those words, and every clip marked `unsure`, go to a Luganda speaker for review, and the spellings they correct are recorded here.
 
+Decisions made while transcribing conv01 (27 Nov 2026). All still need the native-speaker check.
+- Non-speech (laughter, coughs, `um`, `mm`, `eh`, throat-clearing): not written. Words spoken while laughing are written. A clip with only laughter or noise is marked "can't make this clip out" and is left out of scoring. Never write `haha` or bracketed notes such as `[laughs]`.
+- Small Luganda words and interjections that speakers mean as words (`kati`, `nno`, `bambi`, `ye`, `anha`) are kept, because a recogniser should output them. If the spelling is unknown, type the best guess, tick "not sure", and settle one spelling later.
+- Repeated words (`kati kati`) are written as said. Words cut off halfway: write the part heard; tick "not sure" if the word is unclear.
+- One spoken word that joins Luganda prefixes or endings to an English stem (for example `wogiexplaininga`, said as one word) stays ONE word, spelled as heard. It is not split into LUG and ENG parts. Word label: UNSURE until the native-speaker check decides between LOAN and a new label for mixed-inside-a-word forms. Count these separately in the error analysis.
+- Names of people, products and places (`kaziconnect`, `gloria`) are written in lower case like every other word. They get the NAME label later.
+- Pick one spelling for an English word and use it in every clip (for example `campaign`), so the same word is never spelled two ways.
+
 Still to decide (record the decision here once made):
 - [ ] Spacing and apostrophes in Luganda words
 - [ ] Double consonants (the FLEURS check, e.g. emere vs emmere)
