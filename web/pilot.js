@@ -39,6 +39,27 @@ function setupSwitch() {
   fig.classList.add("play");
 }
 
+// ---------- light and dark ----------
+
+function setupTheme() {
+  const bar = document.querySelector(".bar-in");
+  if (!bar) return;
+  const btn = el("button", "theme-toggle");
+  btn.type = "button";
+  const sun = el("span", "sun"); sun.setAttribute("aria-hidden", "true");
+  const label = el("span");
+  btn.append(sun, label);
+  const apply = (mode) => {
+    document.documentElement.dataset.theme = mode;
+    label.textContent = mode === "dark" ? "Dark" : "Light";
+    btn.setAttribute("aria-label", `Colour theme: ${mode}. Switch to ${mode === "dark" ? "light" : "dark"}.`);
+    try { localStorage.setItem("csasr-theme", mode); } catch (_) { /* private mode: the choice just is not kept */ }
+  };
+  apply(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  btn.addEventListener("click", () => apply(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  bar.append(btn);
+}
+
 // ---------- reading progress ----------
 
 function setupProgress() {
@@ -157,6 +178,7 @@ async function loadPilot() {
   }
 }
 
+setupTheme();
 setupSwitch();
 setupProgress();
 loadPilot();
