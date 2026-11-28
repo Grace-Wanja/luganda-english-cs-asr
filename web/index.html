@@ -15,6 +15,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div id="progress" class="progress" aria-hidden="true"></div>
 
   <header class="bar">
     <div class="wrap bar-in">
@@ -52,7 +53,13 @@
             <li><b>4</b> The roadmap</li>
           </ol>
         </div>
-        <div id="hero-art" class="hero-art" aria-hidden="true"></div>
+        <div class="hero-side">
+          <div id="hero-art" class="hero-art" aria-hidden="true"></div>
+          <figure id="hero-switch" class="hero-switch" aria-label="Example of code-switching: olaba otya eno literature review yange? The first three words and the last are Luganda, the middle two are English.">
+            <p class="sw-line" aria-hidden="true"></p>
+            <figcaption><span class="tag lug">Luganda</span><span class="tag eng">English</span><span class="sw-gloss">How do you find this literature review of mine?</span><button id="sw-replay" class="plain" type="button">Replay</button></figcaption>
+          </figure>
+        </div>
       </div></header>
 
       <nav class="dots" aria-label="Chapters of this page">
@@ -92,12 +99,12 @@
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-listen" aria-labelledby="tab-listen">
             <h3>Collect: recordings with a known answer</h3>
-            <p>Every clip comes with the correct text, written by a person. Today the check uses 99 Luganda sentences from the SALT test set. They do not mix languages, so they are the starting point. Next we record people who mix Luganda and English, with their consent.</p>
+            <p>Every clip comes with the correct text, written by a person. There are two sources. Public test sets (99 SALT and 723 FLEURS Luganda sentences) do not mix languages, so they are the baseline. Our own pilot is two consented conversations of about 16 minutes, cut into 167 clips, each typed out by hand following written annotation rules. The pilot audio and text stay private, and this site shows only summary scores.</p>
             <button class="plain" type="button" data-tab-next="hear">Next: transcribe</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-hear" aria-labelledby="tab-hear" hidden>
             <h3>Transcribe: two open models, no extra training</h3>
-            <p>MMS-1B-All (Meta) and Sunbird Whisper large-v3 (Sunbird AI) each write a transcript of every clip. We use them exactly as they are, so the result shows how well models that already exist cope.</p>
+            <p>MMS-1B-All (Meta) and Sunbird Whisper large-v3 (Sunbird AI) each write a transcript of every clip, once with the language set to Luganda, once to English and, for Sunbird, once on auto-detect. We use them exactly as they are, so the result shows how well models that already exist cope.</p>
             <button class="plain" type="button" data-tab-next="compare">Next: compare</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
@@ -109,9 +116,12 @@
 
         <section class="chapter" id="ch-found" aria-labelledby="h-found">
           <p class="kicker"><span class="num">03</span> The result</p>
-          <h2 id="h-found">How often the models get words wrong today</h2>
-          <dl id="glance" class="glance" aria-label="At a glance"></dl>
-          <p class="chapter-lede">These clips are not mixed-language, so this is the starting point, not the answer. Sunbird Whisper was trained on this data, so its lower score is expected and tells us little about mixed speech.</p>
+          <h2 id="h-found">On our own recordings, the best setting still gets about 3 words in 4 wrong</h2>
+          <dl id="glance-pilot" class="glance pilot-glance" aria-label="Pilot results at a glance"></dl>
+          <p class="chapter-lede">This is the pilot: 148 scored clips and 1,608 spoken words from two conversations. Forcing a language made Sunbird Whisper loop and repeat itself on 7 clips, which pushes its error rate past 100%. Mixed clips are not yet shown to be harder than English ones, because their ranges overlap. The sample is small, so read this as a first signal.</p>
+          <h3 class="sub">For comparison: the public Luganda test sets</h3>
+          <dl id="glance" class="glance" aria-label="Baseline at a glance"></dl>
+          <p class="chapter-lede">Those clips are not mixed-language. Sunbird Whisper was trained on this data, so its lower score is expected.</p>
           <p class="actions-row"><a class="button" href="#/results">See every result</a></p>
         </section>
 
@@ -121,10 +131,11 @@
           <ol class="timeline">
             <li class="done"><span class="chip">Done</span><div><strong>Baseline scores</strong><p>Both models scored word by word on two Luganda test sets.</p></div></li>
             <li class="done"><span class="chip">Done</span><div><strong>This site</strong><p>Saved results and marked clips work anywhere. Live recording needs a connected server.</p></div></li>
-            <li class="doing"><span class="chip">In progress</span><div><strong>Labelling rules</strong><p>Written rules that tell a loanword from a true switch.</p></div></li>
-            <li class="next"><span class="chip">Next</span><div><strong>Mixed-language recordings</strong><p>About one hour of consented speech from 8 to 10 speakers.</p></div></li>
-            <li class="later"><span class="chip">Later</span><div><strong>Mistake analysis</strong><p>Sorted by switch point, by language and by loanword.</p></div></li>
-            <li class="later"><span class="chip">Later</span><div><strong>Language setting test</strong><p>Does choosing Luganda, English or auto-detect change the result?</p></div></li>
+            <li class="done"><span class="chip">Done</span><div><strong>Annotation rules, version 0</strong><p>Written rules that tell a loanword from a true switch.</p></div></li>
+            <li class="done"><span class="chip">Done</span><div><strong>Pilot and language setting test</strong><p>Two conversations, 167 clips, 148 scored. Both models run in five language settings.</p></div></li>
+            <li class="doing"><span class="chip">In progress</span><div><strong>Mistake analysis</strong><p>Sorted by switch point, by language and by loanword. Needs word-level labels.</p></div></li>
+            <li class="next"><span class="chip">Next</span><div><strong>Checks on the labels</strong><p>A second annotator and a native-speaker check of the spellings.</p></div></li>
+            <li class="later"><span class="chip">Later</span><div><strong>More recordings</strong><p>About one hour of consented speech from 8 to 10 speakers.</p></div></li>
           </ol>
           <div class="cta">
             <div><h3>Try it with your own voice</h3><p>Say a sentence that mixes both languages and see what each model writes.</p></div>
@@ -276,9 +287,28 @@
     <section data-view="results" aria-labelledby="h-results" hidden>
       <header class="band"><div class="wrap">
         <h1 id="h-results">How often the models are wrong</h1>
-        <p class="lede">Word error rate (WER) is the share of words that were wrong, missed or added. Lower is better.</p>
+        <p class="lede">Word error rate (WER) is the share of words that were wrong, missed or added. Lower is better, and it can pass 100% when a model writes more words than were spoken.</p>
       </div></header>
       <div class="wrap body">
+
+      <h2>Pilot: our own conversations</h2>
+      <p class="note" id="pilot-sum"></p>
+      <div id="pilot-bars" class="ledger panel pilot-ledger"></div>
+      <ul class="ruled">
+        <li>Bars show WER on all 148 scored clips. The thin line is a 95% range from resampling the clips 1,000 times. The dashed line marks 100%.</li>
+        <li>The best setting is Sunbird Whisper on auto-detect. Forcing English or Luganda made it loop on 7 clips.</li>
+        <li>English and mixed clips have overlapping ranges, so the pilot does not yet show that mixed speech is harder.</li>
+        <li>Sunbird Whisper was trained on SALT, a Luganda set. Nothing here is a verdict on which model is better.</li>
+      </ul>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Pilot results table, scrolls sideways on small screens">
+        <table id="pilot-table">
+          <thead><tr><th scope="col">Setting</th><th scope="col">All clips</th><th scope="col">English</th><th scope="col">Mixed</th><th scope="col">Words per 100</th><th scope="col">Looped clips</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">English is 79 clips and mixed is 60. Nine Luganda-only clips are left out of the two columns because 9 is too few to compare. Words per 100 is how many words the model wrote for every 100 spoken.</p>
+
+      <h2>Baseline: public Luganda test sets</h2>
       <div id="results-bars" class="ledger panel"></div>
       <p id="results-clips" class="note"></p>
 
@@ -291,10 +321,10 @@
 
       <h2>What comes next</h2>
       <ul class="ruled pending">
-        <li><span>Errors at the point where the speaker switches language</span><em>waiting for recordings</em></li>
-        <li><span>English words compared with Luganda words</span><em>waiting for recordings</em></li>
-        <li><span>Loanwords compared with true switches</span><em>waiting for recordings</em></li>
-        <li><span>Luganda, English and auto-detect settings</span><em>waiting for recordings</em></li>
+        <li><span>Errors at the point where the speaker switches language</span><em>needs word-level labels</em></li>
+        <li><span>English words compared with Luganda words</span><em>needs word-level labels</em></li>
+        <li><span>Loanwords compared with true switches</span><em>needs word-level labels</em></li>
+        <li><span>Luganda, English and auto-detect settings</span><em>first pilot result above</em></li>
       </ul>
 
       <h2>The numbers</h2>
@@ -338,6 +368,7 @@
       <p><strong>Models:</strong> MMS-1B-All (Meta) and Sunbird Whisper large-v3 (Sunbird AI). We run them as they are.</p>
 
       <h2>Your audio</h2>
+      <p>The pilot recordings are private. This site shows summary scores only, never the audio or what was said.</p>
       <p>On the Try it page, a recording is sent to the transcription service, used once and not saved. The Errors and Results pages use saved files and send nothing.</p>
       </div>
     </section>
@@ -353,5 +384,6 @@
   <script src="config.js"></script>
   <script type="module" src="app.js"></script>
   <script type="module" src="showcase.js"></script>
+  <script type="module" src="pilot.js"></script>
 </body>
 </html>
