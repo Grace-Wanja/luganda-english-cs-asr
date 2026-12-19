@@ -1,0 +1,118 @@
+setting,view,n_words,n_clips,error,low,high
+mms_eng,WER (sub+del+ins),1608,148,1.019,,
+mms_eng,all words (sub+del only),1608,148,0.927,0.9,0.952
+mms_eng,Luganda words (lug+loan),141,63,0.943,0.895,0.979
+mms_eng,English words,1439,139,0.925,0.898,0.952
+mms_eng,names + expressions,28,25,0.964,0.889,1.0
+mms_eng,mixed clips: first word after a switch,99,54,0.919,0.854,0.978
+mms_eng,mixed clips: within 1 word of a switch,272,54,0.941,0.897,0.978
+mms_eng,mixed clips: 2+ words from any switch,472,51,0.911,0.859,0.954
+mms_eng,switch into English (lug>eng),56,46,0.911,0.814,0.982
+mms_eng,switch into Luganda (eng>lug),43,34,0.93,0.854,1.0
+mms_eng,English words within 1 of a switch,167,54,0.934,0.874,0.987
+mms_eng,English words 2+ from any switch,440,49,0.911,0.862,0.957
+mms_eng,gap: near switch minus far,818,60,0.03,-0.014,0.074
+mms_lug,WER (sub+del+ins),1608,148,1.051,,
+mms_lug,all words (sub+del only),1608,148,0.969,0.954,0.982
+mms_lug,Luganda words (lug+loan),141,63,0.943,0.893,0.985
+mms_lug,English words,1439,139,0.972,0.959,0.984
+mms_lug,names + expressions,28,25,0.929,0.821,1.0
+mms_lug,mixed clips: first word after a switch,99,54,0.97,0.933,1.0
+mms_lug,mixed clips: within 1 word of a switch,272,54,0.96,0.927,0.985
+mms_lug,mixed clips: 2+ words from any switch,472,51,0.943,0.908,0.973
+mms_lug,switch into English (lug>eng),56,46,0.964,0.912,1.0
+mms_lug,switch into Luganda (eng>lug),43,34,0.977,0.927,1.0
+mms_lug,English words within 1 of a switch,167,54,0.952,0.909,0.988
+mms_lug,English words 2+ from any switch,440,49,0.955,0.929,0.98
+mms_lug,gap: near switch minus far,818,60,0.017,-0.02,0.051
+omniasr-llm-1b_auto,WER (sub+del+ins),1608,148,0.904,,
+omniasr-llm-1b_auto,all words (sub+del only),1608,148,0.706,0.655,0.758
+omniasr-llm-1b_auto,Luganda words (lug+loan),141,63,0.943,0.901,0.979
+omniasr-llm-1b_auto,English words,1439,139,0.679,0.622,0.735
+omniasr-llm-1b_auto,names + expressions,28,25,0.893,0.767,1.0
+omniasr-llm-1b_auto,mixed clips: first word after a switch,99,54,0.818,0.733,0.902
+omniasr-llm-1b_auto,mixed clips: within 1 word of a switch,272,54,0.805,0.736,0.876
+omniasr-llm-1b_auto,mixed clips: 2+ words from any switch,472,51,0.631,0.537,0.731
+omniasr-llm-1b_auto,switch into English (lug>eng),56,46,0.732,0.603,0.852
+omniasr-llm-1b_auto,switch into Luganda (eng>lug),43,34,0.93,0.85,1.0
+omniasr-llm-1b_auto,English words within 1 of a switch,167,54,0.713,0.612,0.814
+omniasr-llm-1b_auto,English words 2+ from any switch,440,49,0.614,0.516,0.714
+omniasr-llm-1b_auto,gap: near switch minus far,818,60,0.174,0.082,0.257
+omniasr-llm-1b_lug,WER (sub+del+ins),1608,148,1.007,,
+omniasr-llm-1b_lug,all words (sub+del only),1608,148,0.777,0.733,0.821
+omniasr-llm-1b_lug,Luganda words (lug+loan),141,63,0.787,0.708,0.856
+omniasr-llm-1b_lug,English words,1439,139,0.773,0.724,0.822
+omniasr-llm-1b_lug,names + expressions,28,25,0.929,0.821,1.0
+omniasr-llm-1b_lug,mixed clips: first word after a switch,99,54,0.747,0.66,0.835
+omniasr-llm-1b_lug,mixed clips: within 1 word of a switch,272,54,0.761,0.688,0.832
+omniasr-llm-1b_lug,mixed clips: 2+ words from any switch,472,51,0.739,0.654,0.819
+omniasr-llm-1b_lug,switch into English (lug>eng),56,46,0.75,0.617,0.868
+omniasr-llm-1b_lug,switch into Luganda (eng>lug),43,34,0.744,0.619,0.857
+omniasr-llm-1b_lug,English words within 1 of a switch,167,54,0.737,0.641,0.84
+omniasr-llm-1b_lug,English words 2+ from any switch,440,49,0.741,0.654,0.823
+omniasr-llm-1b_lug,gap: near switch minus far,818,60,0.022,-0.076,0.115
+sunbird-whisper_auto,WER (sub+del+ins),1608,148,0.757,,
+sunbird-whisper_auto,all words (sub+del only),1608,148,0.611,0.559,0.665
+sunbird-whisper_auto,Luganda words (lug+loan),141,63,0.872,0.8,0.934
+sunbird-whisper_auto,English words,1439,139,0.58,0.522,0.641
+sunbird-whisper_auto,names + expressions,28,25,0.857,0.724,0.964
+sunbird-whisper_auto,mixed clips: first word after a switch,99,54,0.758,0.674,0.84
+sunbird-whisper_auto,mixed clips: within 1 word of a switch,272,54,0.717,0.649,0.786
+sunbird-whisper_auto,mixed clips: 2+ words from any switch,472,51,0.608,0.508,0.716
+sunbird-whisper_auto,switch into English (lug>eng),56,46,0.607,0.472,0.741
+sunbird-whisper_auto,switch into Luganda (eng>lug),43,34,0.953,0.886,1.0
+sunbird-whisper_auto,English words within 1 of a switch,167,54,0.599,0.503,0.697
+sunbird-whisper_auto,English words 2+ from any switch,440,49,0.591,0.486,0.7
+sunbird-whisper_auto,gap: near switch minus far,818,60,0.109,0.005,0.201
+sunbird-whisper_eng,WER (sub+del+ins),1608,148,1.141,,
+sunbird-whisper_eng,all words (sub+del only),1608,148,0.575,0.525,0.627
+sunbird-whisper_eng,Luganda words (lug+loan),141,63,0.929,0.882,0.971
+sunbird-whisper_eng,English words,1439,139,0.535,0.483,0.591
+sunbird-whisper_eng,names + expressions,28,25,0.821,0.667,0.96
+sunbird-whisper_eng,mixed clips: first word after a switch,99,54,0.707,0.63,0.781
+sunbird-whisper_eng,mixed clips: within 1 word of a switch,272,54,0.669,0.601,0.743
+sunbird-whisper_eng,mixed clips: 2+ words from any switch,472,51,0.585,0.489,0.681
+sunbird-whisper_eng,switch into English (lug>eng),56,46,0.518,0.392,0.642
+sunbird-whisper_eng,switch into Luganda (eng>lug),43,34,0.953,0.889,1.0
+sunbird-whisper_eng,English words within 1 of a switch,167,54,0.497,0.406,0.592
+sunbird-whisper_eng,English words 2+ from any switch,440,49,0.566,0.474,0.67
+sunbird-whisper_eng,gap: near switch minus far,818,60,0.084,-0.023,0.194
+sunbird-whisper_lug,WER (sub+del+ins),1608,148,1.215,,
+sunbird-whisper_lug,all words (sub+del only),1608,148,0.731,0.672,0.79
+sunbird-whisper_lug,Luganda words (lug+loan),141,63,0.752,0.66,0.84
+sunbird-whisper_lug,English words,1439,139,0.725,0.657,0.79
+sunbird-whisper_lug,names + expressions,28,25,0.964,0.889,1.0
+sunbird-whisper_lug,mixed clips: first word after a switch,99,54,0.758,0.67,0.843
+sunbird-whisper_lug,mixed clips: within 1 word of a switch,272,54,0.754,0.682,0.825
+sunbird-whisper_lug,mixed clips: 2+ words from any switch,472,51,0.667,0.563,0.785
+sunbird-whisper_lug,switch into English (lug>eng),56,46,0.696,0.571,0.818
+sunbird-whisper_lug,switch into Luganda (eng>lug),43,34,0.837,0.727,0.93
+sunbird-whisper_lug,English words within 1 of a switch,167,54,0.719,0.614,0.813
+sunbird-whisper_lug,English words 2+ from any switch,440,49,0.668,0.55,0.797
+sunbird-whisper_lug,gap: near switch minus far,818,60,0.086,-0.023,0.191
+whisper-large-v3_auto,WER (sub+del+ins),1608,148,2.981,,
+whisper-large-v3_auto,all words (sub+del only),1608,148,0.61,0.55,0.672
+whisper-large-v3_auto,Luganda words (lug+loan),141,63,0.986,0.964,1.0
+whisper-large-v3_auto,English words,1439,139,0.568,0.507,0.633
+whisper-large-v3_auto,names + expressions,28,25,0.893,0.76,1.0
+whisper-large-v3_auto,mixed clips: first word after a switch,99,54,0.808,0.72,0.885
+whisper-large-v3_auto,mixed clips: within 1 word of a switch,272,54,0.768,0.696,0.835
+whisper-large-v3_auto,mixed clips: 2+ words from any switch,472,51,0.519,0.418,0.631
+whisper-large-v3_auto,switch into English (lug>eng),56,46,0.661,0.519,0.793
+whisper-large-v3_auto,switch into Luganda (eng>lug),43,34,1.0,1.0,1.0
+whisper-large-v3_auto,English words within 1 of a switch,167,54,0.623,0.514,0.725
+whisper-large-v3_auto,English words 2+ from any switch,440,49,0.491,0.386,0.611
+whisper-large-v3_auto,gap: near switch minus far,818,60,0.249,0.143,0.338
+whisper-large-v3_eng,WER (sub+del+ins),1608,148,3.124,,
+whisper-large-v3_eng,all words (sub+del only),1608,148,0.564,0.514,0.622
+whisper-large-v3_eng,Luganda words (lug+loan),141,63,1.0,1.0,1.0
+whisper-large-v3_eng,English words,1439,139,0.514,0.457,0.569
+whisper-large-v3_eng,names + expressions,28,25,0.929,0.815,1.0
+whisper-large-v3_eng,mixed clips: first word after a switch,99,54,0.747,0.66,0.827
+whisper-large-v3_eng,mixed clips: within 1 word of a switch,272,54,0.706,0.636,0.777
+whisper-large-v3_eng,mixed clips: 2+ words from any switch,472,51,0.498,0.401,0.605
+whisper-large-v3_eng,switch into English (lug>eng),56,46,0.554,0.415,0.702
+whisper-large-v3_eng,switch into Luganda (eng>lug),43,34,1.0,1.0,1.0
+whisper-large-v3_eng,English words within 1 of a switch,167,54,0.521,0.422,0.63
+whisper-large-v3_eng,English words 2+ from any switch,440,49,0.464,0.369,0.573
+whisper-large-v3_eng,gap: near switch minus far,818,60,0.208,0.103,0.299
