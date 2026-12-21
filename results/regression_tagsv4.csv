@@ -1,0 +1,11 @@
+setting,words,clips,err_lug,err_eng,OR_luganda,OR_luganda_low,OR_luganda_high,OR_luganda_p,OR_near_switch,OR_near_switch_low,OR_near_switch_high,OR_near_switch_p,OR_near_switch_English_only,OR_near_switch_English_only_low,OR_near_switch_English_only_high,OR_near_switch_English_only_p,note
+Sunbird lug,729,54,0.754,0.682,1.01,0.52,1.97,0.982,1.21,0.76,1.91,0.427,1.0,0.62,1.63,0.992,
+Sunbird auto,729,54,0.902,0.593,4.83,2.11,11.08,0.0,1.06,0.72,1.56,0.777,1.01,0.69,1.48,0.961,
+Sunbird eng,729,54,0.934,0.547,11.44,4.41,29.67,0.0,0.84,0.53,1.31,0.437,0.78,0.51,1.21,0.269,
+MMS lug,729,54,0.934,0.954,0.47,0.15,1.49,0.201,1.79,0.71,4.55,0.219,1.02,0.52,2.02,0.947,
+MMS eng,729,54,0.943,0.918,0.76,0.29,2.0,0.578,1.64,0.76,3.53,0.21,1.45,0.63,3.37,0.384,
+MMS-ft lug,729,54,0.959,0.827,4.41,1.08,17.96,0.039,1.11,0.71,1.73,0.66,0.98,0.65,1.47,0.908,
+Whisper auto,729,54,0.992,0.527,,,,,1.14,0.77,1.68,0.523,1.14,0.77,1.68,0.523,Luganda words all or nearly all wrong: model fitted on English words
+Whisper eng,729,54,1.0,0.479,,,,,1.01,0.66,1.53,0.967,1.01,0.66,1.53,0.967,Luganda words all or nearly all wrong: model fitted on English words
+Omni lug,729,54,0.77,0.74,0.88,0.43,1.81,0.725,1.1,0.67,1.82,0.701,1.02,0.63,1.66,0.926,
+Omni auto,729,54,0.943,0.641,4.82,2.16,10.75,0.0,1.69,1.14,2.5,0.009,1.65,1.13,2.41,0.01,

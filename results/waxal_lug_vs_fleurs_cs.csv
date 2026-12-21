@@ -1,0 +1,7 @@
+setting,waxal_error,waxal_low,waxal_high,fleurs_error,fleurs_low,fleurs_high,cs_error,cs_low,cs_high,cs_minus_waxal,waxal_minus_fleurs
+mms-1b-lug-eng_lug,0.279,0.263,0.296,0.404,0.386,0.422,0.957,0.889,1.0,0.678,-0.125
+mms_lug,0.368,0.352,0.386,0.381,0.363,0.399,0.943,0.889,0.985,0.575,-0.013
+omniasr-llm-1b_lug,0.216,0.2,0.231,0.373,0.357,0.39,0.787,0.712,0.856,0.571,-0.157
+sunbird-whisper_auto,0.12,0.105,0.137,0.398,0.379,0.417,0.872,0.8,0.935,0.752,-0.278
+sunbird-whisper_lug,0.096,0.082,0.111,0.381,0.361,0.401,0.752,0.66,0.838,0.656,-0.285
+whisper-large-v3_auto,0.93,0.923,0.937,0.855,0.842,0.869,0.986,0.965,1.0,0.056,0.075

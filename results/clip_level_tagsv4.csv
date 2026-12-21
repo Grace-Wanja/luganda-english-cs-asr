@@ -1,0 +1,11 @@
+setting,clips,ref_words,inserted,looping_clips,clips_with_other_script,inserted_in_looping_clips,insertions_per_ref_word,share_of_insertions_in_loops
+sunbird-whisper_lug,148,1608,777,7,0,689,0.483,0.887
+sunbird-whisper_auto,148,1608,236,1,0,5,0.147,0.021
+sunbird-whisper_eng,148,1608,911,2,0,677,0.567,0.743
+mms_lug,148,1608,132,2,0,19,0.082,0.144
+mms_eng,148,1608,147,4,0,26,0.091,0.177
+mms-1b-lug-eng_lug,148,1608,34,0,0,0,0.021,0.0
+whisper-large-v3_auto,148,1608,3812,22,8,3624,2.371,0.951
+whisper-large-v3_eng,148,1608,4116,16,0,3888,2.56,0.945
+omniasr-llm-1b_lug,148,1608,369,6,0,189,0.229,0.512
+omniasr-llm-1b_auto,148,1608,318,6,26,112,0.198,0.352
