@@ -1,0 +1,19 @@
+setting,view,n_clips,n_units,error,low,high
+mms-1b-lug-eng_lug,WER (sub+del+ins),300,5356,0.441,0.421,0.461
+mms-1b-lug-eng_lug,word error (sub+del only),300,5356,0.404,0.386,0.422
+mms-1b-lug-eng_lug,CER,300,39892,0.089,0.083,0.094
+mms_lug,WER (sub+del+ins),300,5356,0.41,0.391,0.43
+mms_lug,word error (sub+del only),300,5356,0.381,0.363,0.399
+mms_lug,CER,300,39892,0.079,0.073,0.084
+omniasr-llm-1b_lug,WER (sub+del+ins),300,5356,0.417,0.399,0.436
+omniasr-llm-1b_lug,word error (sub+del only),300,5356,0.373,0.357,0.39
+omniasr-llm-1b_lug,CER,300,39892,0.084,0.079,0.09
+sunbird-whisper_auto,WER (sub+del+ins),300,5356,0.468,0.44,0.498
+sunbird-whisper_auto,word error (sub+del only),300,5356,0.398,0.379,0.417
+sunbird-whisper_auto,CER,300,39892,0.115,0.096,0.141
+sunbird-whisper_lug,WER (sub+del+ins),300,5356,0.447,0.419,0.48
+sunbird-whisper_lug,word error (sub+del only),300,5356,0.381,0.361,0.401
+sunbird-whisper_lug,CER,300,39892,0.104,0.087,0.128
+whisper-large-v3_auto,WER (sub+del+ins),300,5356,1.03,0.991,1.087
+whisper-large-v3_auto,word error (sub+del only),300,5356,0.855,0.842,0.869
+whisper-large-v3_auto,CER,300,39892,0.291,0.26,0.335
